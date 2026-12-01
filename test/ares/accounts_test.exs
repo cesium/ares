@@ -389,6 +389,50 @@ defmodule Ares.AccountsTest do
     end
   end
 
+  describe "check_in_user/1" do
+    test "sets checked_in_at for a user who has not checked in" do
+      user = user_fixture()
+      assert is_nil(user.checked_in_at)
+
+      assert {:ok, checked_in_user} = Accounts.check_in_user(user)
+      assert %DateTime{} = checked_in_user.checked_in_at
+      assert Repo.get!(User, user.id).checked_in_at == checked_in_user.checked_in_at
+    end
+
+    test "does not change the original timestamp if already checked in" do
+      original_time = ~U[2026-01-01 10:00:00Z]
+
+      user =
+        user_fixture()
+        |> Ecto.Changeset.change(checked_in_at: original_time)
+        |> Repo.update!()
+
+      assert {:ok, updated_user} = Accounts.check_in_user(user)
+      assert updated_user.checked_in_at == original_time
+      assert Repo.get!(User, user.id).checked_in_at == original_time
+    end
+  end
+
+  describe "undo_check_in/1" do
+    test "clears checked_in_at for a checked-in user" do
+      user = user_fixture()
+      assert {:ok, checked_in_user} = Accounts.check_in_user(user)
+      assert checked_in_user.checked_in_at != nil
+
+      assert {:ok, unchecked_user} = Accounts.undo_check_in(checked_in_user)
+      assert is_nil(unchecked_user.checked_in_at)
+      assert is_nil(Repo.get!(User, user.id).checked_in_at)
+    end
+
+    test "keeps checked_in_at nil if user is not checked in" do
+      user = user_fixture()
+      assert is_nil(user.checked_in_at)
+
+      assert {:ok, updated_user} = Accounts.undo_check_in(user)
+      assert is_nil(updated_user.checked_in_at)
+    end
+  end
+
   describe "inspect/2 for the User module" do
     test "does not include password" do
       refute inspect(%User{password: "123456"}) =~ "password: \"123456\""
