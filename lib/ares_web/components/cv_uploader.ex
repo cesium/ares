@@ -64,9 +64,9 @@ defmodule AresWeb.Components.CVUploader do
                     <% end %>
                   </p>
                   <div class="mt-1.5">
-                    <div class="h-1 w-full overflow-hidden rounded-full bg-line">
+                    <div class="h-1 w-full overflow-hidden bg-line">
                       <div
-                        class="h-full rounded-full bg-primary transition-all duration-300"
+                        class="h-full bg-secondary transition-all duration-300"
                         style={"width: #{entry.progress}%"}
                       >
                       </div>

@@ -1,13 +1,10 @@
-<.page title="Gallery">
+<.page title="Gallery" width="wide">
   <:subtitle>
     Some of the best moments from past editions of BugsByte.
   </:subtitle>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-    <div
-      :for={image_path <- @images}
-      class="aspect-3/2 bg-surface overflow-hidden"
-    >
+  <div class="mosaic">
+    <div :for={image_path <- @images} class="bg-surface overflow-hidden">
       <img
         src={image_path}
         alt=""

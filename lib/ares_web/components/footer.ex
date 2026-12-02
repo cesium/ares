@@ -1,46 +1,105 @@
 defmodule AresWeb.Components.Footer do
   @moduledoc """
-  Footer component with social links.
+  Site footer. Closes the page with the BugsByte beetle in ASCII, the
+  permanent bug, answering this edition's bee in the hero; beside it the
+  event facts, the site links and how to reach us.
   """
   use Phoenix.Component
 
-  @doc """
-  Renders the footer component with social links.
-  """
+  alias AresWeb.Components.Ascii
+
+  @beetle_path Path.join([__DIR__, "footer", "beetle.txt"])
+  @external_resource @beetle_path
+  @beetle Ascii.read!(@beetle_path)
+  @beetle_style Ascii.scene_style(@beetle)
+
   def footer(assigns) do
+    assigns = assign(assigns, beetle: @beetle, beetle_style: @beetle_style)
+
     ~H"""
-    <footer class="flex flex-col gap-6 bg-background page-px py-8">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
-        <.link navigate="/" class="flex items-center gap-3">
-          <img src="/images/brand/gub-logo-white.png" alt="" class="h-10 w-auto" />
-          <span class="font-resegrg uppercase text-2xl leading-none">BugsByte</span>
+    <footer class="bg-background page-px pt-16 pb-24 lg:pb-8 border-t border-line font-jersey10">
+      <div class="grid gap-12 lg:grid-cols-5">
+        <.link
+          navigate="/"
+          class="lg:col-span-2 block w-40 sm:w-56 lg:w-80"
+          aria-label="BugsByte home"
+        >
+          <div class="ascii-scene ascii-fit" style={@beetle_style} aria-hidden="true">
+            <pre class="text-muted">{@beetle}</pre>
+          </div>
         </.link>
-        <div class="flex items-center gap-4">
-          <a
-            href="https://www.instagram.com/bugs.byte/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:opacity-80 transition-opacity"
-            aria-label="Instagram"
-          >
-            <img src="/images/brand/instagram.svg" alt="Instagram" class="w-6 h-6" />
-          </a>
+
+        <div class="lg:col-span-3 grid grid-cols-2 sm:grid-cols-3 gap-10 text-xl leading-tight">
+          <section>
+            <h2 class="text-2xl text-foreground mb-4">Event</h2>
+            <ul class="space-y-2 text-muted">
+              <li class="text-secondary">19–21 March 2027</li>
+              <li>University of Minho Sports Complex</li>
+              <li>Braga</li>
+            </ul>
+          </section>
+
+          <nav aria-label="Footer">
+            <h2 class="text-2xl text-foreground mb-4">Explore</h2>
+            <ul class="space-y-2">
+              <li :for={{label, attrs} <- links()}>
+                <.link class="text-muted hover:text-foreground transition-colors" {attrs}>
+                  {label}
+                </.link>
+              </li>
+            </ul>
+          </nav>
+
+          <section>
+            <h2 class="text-2xl text-foreground mb-4">Contact</h2>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="mailto:geral@bugsbyte.org"
+                  class="text-muted hover:text-foreground transition-colors"
+                >
+                  geral@bugsbyte.org
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/bugs.byte/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-muted hover:text-foreground transition-colors"
+                >
+                  Instagram
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="mt-16 pt-6 border-t border-line flex flex-col gap-2 sm:flex-row sm:justify-between font-inter text-sm text-muted">
+        <span>© 2027 BugsByte</span>
+        <span>
+          Organised by
           <a
             href="https://cesium.di.uminho.pt"
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:opacity-80 transition-opacity"
-            aria-label="CeSIUM"
+            class="link-inline"
           >
-            <img src="/images/brand/cesium.svg" alt="CeSIUM" class="w-6 h-6" />
+            CeSIUM
           </a>
-        </div>
-      </div>
-
-      <div class="pt-6 border-t border-line text-sm text-muted text-right">
-        2027
+        </span>
       </div>
     </footer>
     """
+  end
+
+  defp links do
+    [
+      {"FAQs", [navigate: "/faqs"]},
+      {"Gallery", [navigate: "/gallery"]},
+      {"Regulation", [href: "/docs/regulation.pdf", target: "_blank"]},
+      {"Previous edition", [href: "https://2025.bugsbyte.org/"]}
+    ]
   end
 end

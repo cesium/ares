@@ -1,7 +1,7 @@
 <div class="max-w-5xl mx-auto page-px pt-8 pb-8 sm:pb-12 md:pb-16">
-  <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-8 mt-16 mb-12 text-center sm:text-left">
-    <div class="size-24 sm:size-32 shrink-0 rounded-full bg-gradient-to-bl from-primary to-darkest-pink flex items-center justify-center shadow-2xl">
-      <span class="text-5xl sm:text-6xl font-bold">
+  <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-8 mt-8 lg:mt-16 mb-12 text-center sm:text-left">
+    <div class="size-24 sm:size-32 shrink-0 pixel-corners bg-secondary text-secondary-content flex items-center justify-center">
+      <span class="font-jersey10 text-7xl sm:text-8xl leading-none">
         {String.first(@user.name)}
       </span>
     </div>
@@ -91,7 +91,7 @@
                   <p class="text-muted break-all">{member.email}</p>
                 </div>
                 <%= if member.id == @user.id do %>
-                  <span class="bg-primary text-background text-xl font-bold px-3 py-1 rounded font-jersey10 uppercase">
+                  <span class="pixel-corners bg-secondary text-secondary-content text-xl px-3 py-1 font-jersey10 uppercase">
                     You!
                   </span>
                 <% end %>

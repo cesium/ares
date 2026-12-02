@@ -11,7 +11,8 @@ defmodule AresWeb.Components.Navbar do
   alias Phoenix.LiveView.JS
 
   @doc """
-  Renders the navigation dock and the mobile menu.
+  Renders the navigation dock (top on desktop, bottom on mobile, within
+  thumb reach) and the mobile menu, which slides up from the bottom.
   """
   attr :user, :map, default: nil
 
@@ -20,14 +21,14 @@ defmodule AresWeb.Components.Navbar do
     <header
       id="page-header"
       phx-hook="HeaderScroll"
-      class="z-60 fixed top-4 inset-x-4 lg:inset-x-auto lg:left-1/2 lg:-translate-x-1/2 lg:w-max flex h-14 items-center justify-between gap-4 pixel-corners bg-surface px-2 text-foreground font-jersey10 text-xl"
+      class="z-60 fixed bottom-4 lg:bottom-auto lg:top-4 left-1/2 -translate-x-1/2 w-36 lg:w-max flex h-14 items-center justify-evenly lg:justify-start lg:gap-4 pixel-corners bg-secondary text-secondary-content lg:bg-surface lg:text-foreground lg:px-2 font-jersey10 text-xl"
     >
       <.link
         navigate="/"
         class="flex size-10 shrink-0 items-center justify-center"
         aria-label="BugsByte home"
       >
-        <img src="/images/brand/gub-logo-white.png" alt="" class="h-7 w-auto" />
+        <img src="/images/brand/gub-logo-white.png" alt="" class="h-7 w-auto max-lg:invert" />
       </.link>
 
       <nav class="hidden lg:block">
@@ -41,15 +42,20 @@ defmodule AresWeb.Components.Navbar do
       <div class="relative hidden lg:block">
         <%= if @user do %>
           <button
-            onclick="document.getElementById('profile-menu').classList.toggle('hidden')"
+            popovertarget="profile-menu"
+            onclick="const r = this.getBoundingClientRect(), m = document.getElementById('profile-menu');
+              m.style.top = r.bottom + 20 + 'px';
+              m.style.right = document.documentElement.clientWidth - r.right + 'px';"
             class="size-10 cursor-pointer pixel-corners bg-foreground text-background hover:bg-muted transition-colors"
             title={@user.name}
           >
             {String.first(@user.name)}
           </button>
+          <%!-- A popover, so the dock's clip-path doesn't cut it off. --%>
           <div
             id="profile-menu"
-            class="hidden absolute right-0 top-full mt-3 w-48 py-2 pixel-corners bg-surface text-lg z-50"
+            popover
+            class="profile-menu w-48 py-2 pixel-corners bg-surface text-foreground font-jersey10 text-lg"
           >
             <.link navigate="/app/profile" class="block px-4 py-1 text-muted hover:text-foreground">
               View profile
@@ -80,7 +86,7 @@ defmodule AresWeb.Components.Navbar do
       <button
         id="open-nav-button"
         type="button"
-        class="lg:hidden flex size-10 items-center justify-center text-muted hover:text-foreground transition-colors"
+        class="lg:hidden flex size-10 items-center justify-center text-secondary-content"
         aria-label="Open navigation"
         phx-click={show_mobile_menu()}
       >
@@ -96,27 +102,8 @@ defmodule AresWeb.Components.Navbar do
     >
       <div
         id="mobile-menu"
-        class="flex h-dvh flex-col gap-10 bg-background p-4 pb-8 text-foreground font-jersey10"
+        class="flex h-dvh w-full flex-col justify-end gap-10 bg-background p-4 text-foreground font-jersey10"
       >
-        <div class="flex h-14 shrink-0 items-center justify-between pixel-corners bg-surface px-2">
-          <.link
-            navigate="/"
-            class="flex size-10 items-center justify-center"
-            aria-label="BugsByte home"
-          >
-            <img src="/images/brand/gub-logo-white.png" alt="" class="h-7 w-auto" />
-          </.link>
-          <button
-            id="close-nav-button"
-            type="button"
-            class="flex size-10 items-center justify-center text-muted hover:text-foreground transition-colors"
-            aria-label="Close navigation"
-            phx-click={hide_mobile_menu()}
-          >
-            <.icon name="hero-x-mark" class="size-6" />
-          </button>
-        </div>
-
         <nav class="px-2">
           <ul class="flex flex-col gap-1 text-4xl">
             <li :for={{label, attrs} <- nav_links(@user)}>
@@ -128,7 +115,7 @@ defmodule AresWeb.Components.Navbar do
           </ul>
         </nav>
 
-        <div class="mt-auto flex flex-col gap-4 px-2 text-xl">
+        <div class="flex flex-col gap-4 px-2 text-xl">
           <%= if @user do %>
             <.button navigate="/app/profile" variant="light" text="View profile" class="w-full" />
             <div class="flex gap-6 text-muted">
@@ -140,6 +127,25 @@ defmodule AresWeb.Components.Navbar do
           <% else %>
             <.account_button class="w-full" />
           <% end %>
+        </div>
+
+        <div class="flex h-14 w-36 shrink-0 items-center justify-evenly self-center pixel-corners bg-secondary text-secondary-content">
+          <.link
+            navigate="/"
+            class="flex size-10 items-center justify-center"
+            aria-label="BugsByte home"
+          >
+            <img src="/images/brand/gub-logo-white.png" alt="" class="h-7 w-auto invert" />
+          </.link>
+          <button
+            id="close-nav-button"
+            type="button"
+            class="flex size-10 items-center justify-center text-secondary-content"
+            aria-label="Close navigation"
+            phx-click={hide_mobile_menu()}
+          >
+            <.icon name="hero-x-mark" class="size-6" />
+          </button>
         </div>
       </div>
     </div>
@@ -163,13 +169,13 @@ defmodule AresWeb.Components.Navbar do
   attr :rest, :global, include: ~w(href navigate target)
   slot :inner_block, required: true
 
-  # The current page gets a green pixel in front, like a cursor.
+  # The current page gets a yellow pixel in front, like a cursor.
   defp nav_link(assigns) do
     ~H"""
     <.link
       class={[
         "flex items-center gap-2 text-muted hover:text-foreground current:text-foreground transition-colors",
-        "before:hidden before:size-1.5 before:bg-primary current:before:block",
+        "before:hidden before:size-1.5 before:bg-secondary current:before:block",
         @class
       ]}
       {@rest}
@@ -213,7 +219,7 @@ defmodule AresWeb.Components.Navbar do
       display: "flex",
       time: 300,
       transition:
-        {"transition ease-out duration-300 transform", "-translate-y-full", "translate-y-0"}
+        {"transition ease-out duration-300 transform", "translate-y-full", "translate-y-0"}
     )
   end
 
@@ -228,7 +234,7 @@ defmodule AresWeb.Components.Navbar do
       to: "#mobile-menu",
       time: 300,
       transition:
-        {"transition ease-in duration-300 transform", "translate-y-0", "-translate-y-full"}
+        {"transition ease-in duration-300 transform", "translate-y-0", "translate-y-full"}
     )
   end
 end

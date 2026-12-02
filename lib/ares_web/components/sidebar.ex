@@ -77,14 +77,8 @@ defmodule AresWeb.Components.Sidebar do
       style="display: none;"
     >
       <div
-        id="sidebar-overlay"
-        class="fixed inset-0 h-full min-h-screen bg-overlay backdrop-blur-sm"
-        phx-click={hide_mobile_sidebar()}
-      >
-      </div>
-      <div
         id="mobile-sidebar"
-        class="relative flex-1 flex flex-col max-w-xs w-full pt-5 pb-4 text-foreground font-inter backdrop-blur bg-glass border-r border-line rounded-r-lg h-dvh"
+        class="flex flex-col w-full h-dvh pt-5 pb-4 text-foreground font-inter bg-background"
       >
         <header class="flex items-center justify-between px-4">
           <.link navigate="/" class="flex items-center py-2">
@@ -153,7 +147,7 @@ defmodule AresWeb.Components.Sidebar do
       display: "flex",
       time: 300,
       transition:
-        {"transition ease-in-out duration-300 transform", "-translate-x-full", "translate-x-0"}
+        {"transition ease-out duration-300 transform", "-translate-y-full", "translate-y-0"}
     )
   end
 
@@ -168,7 +162,7 @@ defmodule AresWeb.Components.Sidebar do
       to: "#mobile-sidebar",
       time: 300,
       transition:
-        {"transition ease-in-out duration-300 transform", "translate-x-0", "-translate-x-full"}
+        {"transition ease-in duration-300 transform", "translate-y-0", "-translate-y-full"}
     )
   end
 end

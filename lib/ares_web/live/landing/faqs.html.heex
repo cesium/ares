@@ -11,7 +11,7 @@
     <%= for faq <- @faqs do %>
       <div class="border-b border-line">
         <button
-          class="w-full text-left py-4 sm:py-5 md:py-6 flex items-center justify-between hover:text-primary transition-colors cursor-pointer"
+          class="w-full text-left py-4 sm:py-5 md:py-6 flex items-center justify-between hover:text-secondary transition-colors cursor-pointer"
           data-faq-id={faq.id}
           aria-expanded={if faq.expanded, do: "true", else: "false"}
           type="button"

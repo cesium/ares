@@ -174,18 +174,18 @@ defmodule AresWeb.CoreComponents do
   attr :icon, :string, default: nil, doc: "a heroicon name, e.g. hero-arrow-right"
   attr :icon_position, :string, values: ~w(left right), default: "left"
 
-  def button(%{rest: rest} = assigns) do
-    variants = %{
-      "primary" => "btn-primary",
-      "secondary" => "btn-primary btn-soft",
-      "neutral" => "btn-neutral",
-      "light" => "bg-foreground text-background hover:bg-muted"
-    }
+  @button_variants %{
+    "primary" => "btn-secondary",
+    "secondary" => "btn-secondary btn-soft",
+    "neutral" => "btn-neutral",
+    "light" => "bg-foreground text-background hover:bg-muted"
+  }
 
+  def button(%{rest: rest} = assigns) do
     assigns =
       assign(assigns, :classes, [
         "btn group pixel-corners border-0 shadow-none font-jersey10 text-lg font-normal transition-colors",
-        variants[assigns.variant],
+        @button_variants[assigns.variant],
         assigns.class
       ])
 
