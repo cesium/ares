@@ -23,10 +23,10 @@ defmodule AresWeb.Components.Page do
       case @width do
         "narrow" -> "px-12 sm:px-0 max-w-xl"
         "reading" -> "page-px max-w-5xl"
-        "wide" -> "page-px page-wide"
+        "wide" -> "page-px"
       end
     ]}>
-      <div class={["mb-8 sm:mb-12 md:mb-16", @width == "wide" && "page-column"]}>
+      <div class={["mb-8 sm:mb-12 md:mb-16", @width == "wide" && "mx-auto md:max-w-208"]}>
         <h1 class="text-foreground text-5xl md:text-6xl lg:text-7xl font-jersey10 mb-6 sm:mb-8 mt-2 lg:mt-16">
           {@title}
         </h1>

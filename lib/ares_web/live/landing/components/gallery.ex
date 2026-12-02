@@ -6,15 +6,13 @@ defmodule AresWeb.Components.Gallery do
 
   The strip is drawn twice, in sync: photos in ASCII (like the hero), and
   over them the real photos, visible only through a lens in the middle of
-  the screen (`.gallery-lens`). Each photo develops as it passes the centre,
+  the screen. Each photo develops as it passes the centre,
   on touch screens too.
   """
   use Phoenix.Component
 
   alias AresWeb.Components.Ascii
 
-  # ASCII versions of the photos, keyed by file name without extension.
-  # A photo without one is shown as is.
   @art_dir Path.join(__DIR__, "gallery")
   @art (for file <- File.ls!(@art_dir), Path.extname(file) == ".txt", into: %{} do
           path = Path.join(@art_dir, file)
@@ -31,10 +29,15 @@ defmodule AresWeb.Components.Gallery do
 
     ~H"""
     <div class={@class}>
-      <div id={@id} phx-hook=".Gallery" phx-update="ignore" class="marquee relative">
-        <.strip :let={src} images={@images}>
+      <div
+        id={@id}
+        phx-hook=".Gallery"
+        phx-update="ignore"
+        class="relative overflow-x-auto motion-safe:overflow-hidden motion-safe:mask-x-from-92%"
+      >
+        <.strip :let={src} images={@images} class="motion-reduce:hidden">
           <% art = @art[Path.basename(src, Path.extname(src))] %>
-          <div :if={art} class="ascii-scene size-full" style={Ascii.scene_style(art)}>
+          <div :if={art} class={[Ascii.scene_class(), "size-full"]} style={Ascii.scene_style(art)}>
             <pre class="text-subtle">{art}</pre>
           </div>
           <img
@@ -47,9 +50,15 @@ defmodule AresWeb.Components.Gallery do
           />
         </.strip>
 
-        <div class="gallery-lens">
+        <div class="pointer-events-none absolute inset-0 motion-safe:clip-lens motion-reduce:static">
           <.strip :let={src} images={@images}>
-            <img src={src} alt="" loading="eager" decoding="async" class="size-full object-cover" />
+            <img
+              src={src}
+              alt=""
+              loading="eager"
+              decoding="async"
+              class="size-full object-cover motion-safe:transition-transform motion-safe:duration-450 motion-safe:ease-lens motion-safe:will-change-transform motion-safe:data-zoomed:scale-107 motion-safe:data-zoomed:duration-3000 motion-safe:data-zoomed:ease-lens-slow"
+            />
           </.strip>
         </div>
       </div>
@@ -304,13 +313,12 @@ defmodule AresWeb.Components.Gallery do
   end
 
   attr :images, :list, required: true
+  attr :class, :any, default: nil
   slot :inner_block, required: true
 
-  # One looping row of tiles; both layers use it so they stay aligned.
   defp strip(assigns) do
     ~H"""
-    <ul class="marquee-track flex w-max" aria-hidden="true">
-      <%!-- Second copy only exists to make the loop seamless. --%>
+    <ul class={["marquee-track flex w-max motion-safe:animate-marquee", @class]} aria-hidden="true">
       <li :for={src <- @images ++ @images} class="shrink-0 pr-4">
         <div class="h-56 sm:h-80 aspect-3/2 bg-background overflow-hidden">
           {render_slot(@inner_block, src)}

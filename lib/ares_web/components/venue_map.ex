@@ -22,9 +22,8 @@ defmodule AresWeb.Components.VenueMap do
         loading="lazy"
       />
 
-      <%!-- The venue: a white pixel with a cursor-like blink, and its name. --%>
       <span class="absolute left-1/2 top-1/2 -translate-1/2 pointer-events-none">
-        <span class="block size-4 bg-foreground pixel-blink"></span>
+        <span class="block size-4 bg-foreground motion-safe:animate-blink"></span>
         <span class="absolute top-full left-1/2 -translate-x-1/2 mt-2 sm:top-1/2 sm:left-full sm:translate-x-0 sm:-translate-y-1/2 sm:mt-0 sm:ml-3 whitespace-nowrap font-jersey10 text-xl leading-none text-foreground">
           <span class="hidden sm:inline">&lt;-</span> Sports Complex
         </span>

@@ -2,7 +2,7 @@ defmodule AresWeb.Components.Ascii do
   @moduledoc """
   Helpers for the site's ASCII art. Art is plain text files read at compile
   time; a scene is one or more layers on the same character grid, scaled
-  by `.ascii-scene` in app.css.
+  to cover its box.
   """
 
   @doc """
@@ -45,10 +45,25 @@ defmodule AresWeb.Components.Ascii do
     end)
   end
 
-  @doc "The inline style `.ascii-scene` needs to size a grid of `art`'s dimensions."
+  @doc """
+  Classes for a scene: its `<pre>` layers stack on one grid, centred, and
+  the font is sized to cover the box (see `scene_style/1`).
+  """
+  def scene_class do
+    "container-size grid place-content-center overflow-hidden *:col-start-1 *:row-start-1 *:self-start *:justify-self-start *:font-mono *:leading-none *:whitespace-pre *:select-none *:pointer-events-none *:text-(length:--ascii-size)"
+  end
+
+  @doc """
+  The inline style a scene of `art`'s dimensions needs: the font size that
+  covers the box (a monospace character is ~0.6em wide) and the art's
+  aspect ratio, for boxes shaped like the art (`aspect-(--ascii-aspect)`).
+  """
   def scene_style(art) do
     lines = String.split(art, "\n")
     cols = lines |> Enum.map(&String.length/1) |> Enum.max()
-    "--ascii-cols: #{cols}; --ascii-rows: #{length(lines)}"
+    rows = length(lines)
+    width = Float.round(cols * 0.6, 2)
+
+    "--ascii-size: max(100cqw / #{width}, 100cqh / #{rows}); --ascii-aspect: #{width} / #{rows}"
   end
 end

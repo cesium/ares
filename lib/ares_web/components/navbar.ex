@@ -51,11 +51,10 @@ defmodule AresWeb.Components.Navbar do
           >
             {String.first(@user.name)}
           </button>
-          <%!-- A popover, so the dock's clip-path doesn't cut it off. --%>
           <div
             id="profile-menu"
             popover
-            class="profile-menu w-48 py-2 pixel-corners bg-surface text-foreground font-jersey10 text-lg"
+            class="inset-auto m-0 w-48 py-2 pixel-corners bg-surface text-foreground font-jersey10 text-lg"
           >
             <p class="truncate px-4 pt-1 pb-2 mb-1 border-b border-line">{@user.name}</p>
             <.link navigate="/app/profile" class="block px-4 py-1 text-muted hover:text-foreground">
@@ -153,8 +152,6 @@ defmodule AresWeb.Components.Navbar do
     """
   end
 
-  # Same destinations in the dock and the mobile menu.
-  # Teams only makes sense once logged in.
   defp nav_links(user) do
     [
       {"FAQs", [navigate: "/faqs"]},
@@ -171,7 +168,6 @@ defmodule AresWeb.Components.Navbar do
   attr :rest, :global, include: ~w(href navigate target)
   slot :inner_block, required: true
 
-  # The current page gets a yellow pixel in front, like a cursor.
   defp nav_link(assigns) do
     ~H"""
     <.link

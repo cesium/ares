@@ -123,16 +123,25 @@
 
   --container-8xl: 100rem;
 
-  /* Sized against its @container so it fills the width: "BUGSBYTE" in
-     Resegrg is ~8.4em wide. */
   --text-hero: 11.8cqw;
   --text-hero--line-height: 0.8;
 
   --tracking-label: 0.3em;
+
+  --ease-lens: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-lens-slow: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
 }
 
-/* Collapsible rows (FAQ answers): animating 0fr <-> 1fr slides the
-   content open to its natural height. */
 @utility grid-rows-collapsed {
   grid-template-rows: 0fr;
 }
@@ -140,20 +149,6 @@
   grid-template-rows: 1fr;
 }
 
-/* BugsByte identity
-   - Shape: things you can press or that float (dock, buttons, menus) get
-     `pixel-corners`, stepped like pixel art. Nothing is rounded.
-   - Type: Jersey 10 is the voice (headings, navigation, buttons); Inter is
-     for long text and forms; Resegrg is only the BugsByte wordmark.
-   - Colour: black page, `surface` for floating objects, white text with
-     `muted` for secondary. Running text stays white: no coloured words.
-     The edition colour (`secondary`, yellow this year) is the only
-     accent: this year's insect and facts (bee, edition band, map) and
-     anything interactive (buttons, link underlines, focus, current
-     page), never whole words in paragraphs. Green (`primary`) is kept as
-     the permanent brand token but isn't used in the UI. Errors use `error`.
-   - Current page: a yellow pixel in front of the link.
-   - Hover changes colour only; nothing scales. */
 @utility pixel-corners {
   clip-path: polygon(
     0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0,
@@ -161,355 +156,60 @@
     100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%,
     6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px)
   );
-  /* the clip would hide an outside focus ring */
   &:focus-visible {
     outline-offset: -4px;
   }
 }
 
-/* Links inside running text: white like the text around them, with a
-   yellow underline as the "clickable" signal; yellow text on hover. */
-@utility link-inline {
-  color: var(--color-foreground);
-  text-decoration: underline;
-  text-decoration-color: var(--color-secondary);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  transition: color 150ms;
-  &:hover {
-    color: var(--color-secondary);
+@utility container-size {
+  container-type: size;
+}
+
+@utility auto-rows-tile {
+  grid-auto-rows: 10rem;
+  @variant lg {
+    grid-auto-rows: 14rem;
   }
 }
 
-/* Keyboard focus: the edition colour, everywhere. */
+@utility clip-lens {
+  clip-path: inset(0 max(1.5rem, calc(50% - 10.5rem)));
+  @variant sm {
+    clip-path: inset(0 calc(50% - 15rem));
+  }
+}
+
+@utility widen-on-scroll {
+  animation: widen linear both;
+  animation-timeline: scroll();
+  animation-range: 0 300px;
+  @variant max-sm {
+    animation-name: widen-x;
+  }
+}
+
+@utility link-inline {
+  @apply text-foreground underline decoration-secondary decoration-2 underline-offset-4 transition-colors hover:text-secondary;
+}
+
+@utility page-px {
+  @apply px-12 md:px-24;
+}
+
+@keyframes widen {
+  from { max-width: 52rem; }
+}
+
+@keyframes widen-x {
+  from { margin-inline: 0; }
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-secondary);
-  outline-offset: 2px;
+  @apply outline-2 outline-secondary outline-offset-2;
 }
 
 ::selection {
   @apply bg-secondary text-secondary-content;
-}
-
-/* Canonical horizontal page padding. Every full-width page element
-   (navbar, footer, hero, sections) should use this and nothing else,
-   so the whole landing page lines up on one gutter. */
-.page-px {
-  @apply px-12 md:px-24;
-}
-
-/* Marquee (gallery strip): the content is rendered twice, so
-   sliding the track left by half its width lands on an identical frame and
-   the loop is seamless. Each copy must be wider than the viewport. Speed is
-   set per use with --marquee-duration. Gently slows on hover via the .Gallery
-   hook; with reduced motion it is a plain row scrolled by hand. */
-.marquee {
-  overflow-x: auto;
-}
-
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .marquee {
-    overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  }
-
-  .marquee-track {
-    animation: marquee var(--marquee-duration, 40s) linear infinite;
-  }
-}
-
-/* Gallery lens: the photo layer sits over the ASCII layer and only shows
-   through a window in the middle: one tile wide (max 21rem at 3:2 on h-56,
-   30rem at 3:2 on h-80 from sm up). With reduced motion the strip doesn't
-   move, so the photos simply show. */
-.gallery-lens {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .gallery-lens {
-    clip-path: inset(0 max(1.5rem, calc(50% - 10.5rem)));
-    @variant sm {
-      clip-path: inset(0 calc(50% - 15rem));
-    }
-  }
-
-  .gallery-lens img {
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-  }
-
-  .gallery-lens img[data-zoomed="true"] {
-    transform: scale(1.07);
-    transition: transform 3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gallery-lens {
-    position: static;
-  }
-  .marquee:has(.gallery-lens) > .marquee-track {
-    display: none;
-  }
-}
-
-/* ASCII scenes (hero, gallery, footer): stacked <pre> layers on one
-   character grid, scaled to cover the box like `object-fit: cover`.
-   Each scene sets --ascii-cols and --ascii-rows (see Ascii.scene_style/1);
-   a monospace character is ~0.6em wide. */
-.ascii-scene {
-  container-type: size;
-  display: grid;
-  place-content: center;
-  overflow: hidden;
-  & > pre {
-    grid-area: 1 / 1;
-    place-self: start;
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: max(100cqw / (var(--ascii-cols) * 0.6), 100cqh / var(--ascii-rows));
-    line-height: 1;
-    white-space: pre;
-    user-select: none;
-    pointer-events: none;
-  }
-}
-
-/* Gallery page mosaic: a repeating editorial rhythm instead of a uniform
-   grid. Desktop, per 16 photos: big photo left with two small beside it,
-   a small and a wide, a row of three; then the same mirrored (big right,
-   wide left). Mobile, per 8: big, two small, wide, ... The last photo
-   always spans the full width, so the page ends on a banner, not a gap. */
-.mosaic {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-auto-rows: 10rem;
-  grid-auto-flow: dense;
-  gap: 0.5rem;
-  & > :nth-child(8n + 1),
-  & > :nth-child(8n + 5),
-  & > :last-child {
-    grid-column: span 2;
-  }
-  & > :nth-child(8n + 1) {
-    grid-row: span 2;
-  }
-  @variant lg {
-    grid-template-columns: repeat(6, 1fr);
-    grid-auto-rows: 14rem;
-    gap: 1rem;
-    & > * {
-      grid-column: span 2;
-    }
-    & > :nth-child(16n + 1) {
-      grid-column: span 4;
-      grid-row: span 2;
-    }
-    & > :nth-child(16n + 5),
-    & > :nth-child(16n + 12) {
-      grid-column: span 4;
-    }
-    & > :nth-child(16n + 9) {
-      grid-column: 3 / span 4;
-      grid-row: span 2;
-    }
-    & > :last-child {
-      grid-column: 1 / -1;
-    }
-  }
-}
-
-/* Navbar profile menu: a popover, placed under the avatar on click. */
-.profile-menu {
-  inset: auto;
-  margin: 0;
-}
-
-/* Wide pages (gallery) keep the title in the reading column; --column is
-   the reading column's content width at each page-px padding. */
-.page-wide {
-  --column: 58rem;
-  @variant md {
-    --column: 52rem;
-  }
-}
-
-.page-column {
-  margin-inline: max(0px, (100% - var(--column)) / 2);
-}
-
-/* The mosaic starts in the reading column (like the FAQs) and breaks out
-   over the first 300px of scroll: to the full width on desktop, to slim
-   1rem margins on phones. Rows have a fixed height, so the page height
-   never changes while it widens. Without scroll-driven animations or with
-   reduced motion, it is simply wide. */
-.mosaic {
-  --narrow: max(0px, (100% - var(--column, 100%)) / 2);
-  @media (width < 40rem) {
-    margin-inline: -2rem;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
-      animation: mosaic-widen linear both;
-      animation-timeline: scroll();
-      animation-range: 0 300px;
-    }
-  }
-}
-
-@keyframes mosaic-widen {
-  from {
-    margin-inline: var(--narrow);
-  }
-}
-
-/* Shape the box like the art, so the whole drawing shows (footer beetle). */
-.ascii-fit {
-  aspect-ratio: calc(var(--ascii-cols) * 0.6) / var(--ascii-rows);
-}
-
-/* A hard on/off blink, like a terminal cursor (map venue marker). */
-@keyframes pixel-blink {
-  50% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .pixel-blink {
-    animation: pixel-blink 1s steps(1) infinite;
-  }
-}
-
-/* The hero scene builds itself in JS (see AsciiBee); hide the finished
-   art until the hook takes over, so it doesn't flash in first. */
-@media (prefers-reduced-motion: no-preference) {
-  .ascii-scene[data-build] > pre {
-    visibility: hidden;
-  }
-}
-
-/* --- glitch / TV-static treatment for the stat band panels --- */
-@keyframes glitch-scan {
-  from { background-position: 0 0, 0 0; }
-  to { background-position: 0 -120px, 0 60px; }
-}
-
-@keyframes glitch-tear {
-  0%, 88%, 100% { opacity: 0; transform: translateX(0) scaleY(1); }
-  89% { opacity: 0.6; transform: translateX(-3%) scaleY(2.4); }
-  92% { opacity: 0.35; transform: translateX(4%) scaleY(1); }
-  95% { opacity: 0.5; transform: translateX(-2%) scaleY(3); }
-  97% { opacity: 0.25; transform: translateX(2%) scaleY(1); }
-}
-
-@keyframes glitch-text {
-  0%, 90%, 100% { text-shadow: none; transform: translate(0); }
-  91% { text-shadow: -3px 0 var(--glitch-color-b, var(--color-secondary)), 3px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(2px, -1px); }
-  93% { text-shadow: 3px 0 var(--glitch-color-b, var(--color-secondary)), -3px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(-2px, 1px); }
-  95% { text-shadow: -2px 0 var(--glitch-color-b, var(--color-secondary)), 2px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(1px, 0); }
-  97% { text-shadow: 2px 0 var(--glitch-color-a, var(--color-primary)), -2px 0 var(--glitch-color-b, var(--color-secondary)); transform: translate(-1px, 0); }
-}
-
-/* Thin animated glitch scanline, used as a section divider instead of a
-   static colored band. Reuses the same tear pattern as .glitch-panel::after. */
-.glitch-divider {
-  position: relative;
-  height: 3px;
-  overflow: hidden;
-  background: color-mix(in oklab, var(--color-foreground) 5%, transparent);
-}
-
-.glitch-divider::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--color-primary) 0 7px,
-    var(--color-secondary) 7px 12px,
-    var(--color-foreground) 12px 15px,
-    transparent 15px 26px
-  );
-  animation: glitch-tear 6s steps(1) infinite;
-}
-
-.glitch-panel {
-  position: relative;
-  overflow: hidden;
-}
-
-.glitch-panel::before {
-  content: "";
-  position: absolute;
-  inset: -20% 0;
-  pointer-events: none;
-  mix-blend-mode: overlay;
-  background-image:
-    repeating-linear-gradient(0deg, color-mix(in oklab, var(--color-background) 22%, transparent) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(0deg, color-mix(in oklab, var(--color-foreground) 7%, transparent) 0 2px, transparent 2px 11px);
-  background-size: 100% 120px, 100% 44px;
-  animation: glitch-scan 3s linear infinite;
-}
-
-.glitch-panel::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 38%;
-  height: 10%;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--glitch-color-a, var(--color-primary)) 0 7px,
-    var(--glitch-color-b, var(--color-secondary)) 7px 12px,
-    var(--color-foreground) 12px 15px,
-    transparent 15px 26px
-  );
-  animation: glitch-tear 6s steps(1) infinite;
-}
-
-.glitch-text {
-  animation: glitch-text 6s steps(1) infinite;
-}
-
-/* Hero title: glitches more often and for longer. */
-@keyframes glitch-text-hero {
-  0%, 60%, 100% { text-shadow: none; transform: translate(0); }
-  63% { text-shadow: -8px 0 var(--glitch-color-b, var(--color-secondary)), 8px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(6px, -2px); }
-  67% { text-shadow: 9px 0 var(--glitch-color-b, var(--color-secondary)), -9px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(-7px, 3px); }
-  71% { text-shadow: none; transform: translate(0); }
-  75% { text-shadow: -6px 0 var(--glitch-color-a, var(--color-primary)), 6px 0 var(--glitch-color-b, var(--color-secondary)); transform: translate(4px, 0); }
-  80% { text-shadow: 10px 0 var(--glitch-color-b, var(--color-secondary)), -10px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(-8px, -3px); }
-  85% { text-shadow: -7px 0 var(--glitch-color-b, var(--color-secondary)), 7px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(6px, 2px); }
-  89% { text-shadow: none; transform: translate(0); }
-  93% { text-shadow: 8px 0 var(--glitch-color-a, var(--color-primary)), -8px 0 var(--glitch-color-b, var(--color-secondary)); transform: translate(-5px, 2px); }
-  97% { text-shadow: -9px 0 var(--glitch-color-b, var(--color-secondary)), 9px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(6px, -2px); }
-}
-
-.glitch-text-hero {
-  animation: glitch-text-hero 2.2s steps(1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glitch-panel::before,
-  .glitch-panel::after,
-  .glitch-text,
-  .glitch-text-hero {
-    animation: none;
-  }
-  .glitch-panel::after {
-    opacity: 0;
-  }
 }
 
 /* Light fields: native date/time pickers and dropdowns must use the light
@@ -521,7 +221,7 @@
 
 /* Dark fields, for dark surfaces such as the backoffice (<.input variant="dark">). */
 .input-dark, .textarea-dark, .select-dark {
-  @apply bg-background text-foreground border-line focus:border-primary focus-within:border-primary;
+  @apply bg-background text-foreground border-line focus:border-secondary focus-within:border-secondary;
   color-scheme: dark;
 }
 
@@ -543,19 +243,4 @@
 
 .alert-info {
   @apply bg-secondary text-secondary-content border-transparent;
-}
-
-.squiggle-slow {
-  filter: url(#melt-flow-slow);
-  -webkit-filter: url(#melt-flow-slow);
-}
-
-.squiggle-medium {
-  filter: url(#melt-flow-medium);
-  -webkit-filter: url(#melt-flow-medium);
-}
-
-.squiggle-fast {
-  filter: url(#melt-flow-fast);
-  -webkit-filter: url(#melt-flow-fast);
 }

@@ -18,18 +18,22 @@ defmodule AresWeb.Components.Footer do
 
     ~H"""
     <footer class="bg-background page-px pt-16 pb-24 lg:pb-8 border-t border-line font-jersey10">
-      <div class="grid gap-12 lg:grid-cols-5">
+      <div class="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between">
         <.link
           navigate="/"
-          class="lg:col-span-2 block w-40 sm:w-56 lg:w-80"
+          class="block shrink-0 w-28 sm:w-36 lg:w-40"
           aria-label="BugsByte home"
         >
-          <div class="ascii-scene ascii-fit" style={@beetle_style} aria-hidden="true">
+          <div
+            class={[Ascii.scene_class(), "aspect-(--ascii-aspect)"]}
+            style={@beetle_style}
+            aria-hidden="true"
+          >
             <pre class="text-muted">{@beetle}</pre>
           </div>
         </.link>
 
-        <div class="lg:col-span-3 grid grid-cols-2 sm:grid-cols-3 gap-10 text-xl leading-tight">
+        <div class="lg:w-3/5 grid grid-cols-2 sm:grid-cols-3 gap-10 text-xl leading-tight">
           <section>
             <h2 class="text-2xl text-foreground mb-4">Event</h2>
             <ul class="space-y-2 text-muted">

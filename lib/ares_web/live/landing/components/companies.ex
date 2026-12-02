@@ -13,7 +13,6 @@ defmodule AresWeb.Components.Companies do
   def companies(assigns) do
     ~H"""
     <ul id={@id} class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 pt-px pl-px">
-      <%!-- Overlapping borders make one hairline between neighbours. --%>
       <li :for={company <- @companies} class="-mt-px -ml-px border border-line">
         <a
           href={company.url}
