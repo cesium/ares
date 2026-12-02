@@ -16,9 +16,9 @@
   <%= if @user.team && @user.team.leader_id == @user.id && length(@user.team.members) >= 2 do %>
     <div
       :if={@user.team.payment_status in [:none, :started]}
-      class="mb-8 p-4 bg-green-900 border border-green-700 rounded-lg text-green-100 flex flex-row items-center justify-center gap-4 font-inter"
+      class="mb-8 p-4 pixel-corners bg-secondary/10 text-foreground flex flex-row items-center justify-center gap-4 font-inter"
     >
-      <.icon name="hero-banknotes" class="w-12 text-green-300" />
+      <.icon name="hero-banknotes" class="w-12 text-secondary" />
       <span class="text-sm">
         As the team leader, you may proceed to payment <b>only once your team is fully assembled</b>. Complete the payment for your team <.link
           patch={~p"/app/payment"}
@@ -49,7 +49,7 @@
           </div>
         </div>
 
-        <div class="bg-surface rounded px-4 py-2 inline-block text-xl font-jersey10">
+        <div class="bg-surface pixel-corners px-4 py-2 inline-block text-xl font-jersey10">
           <span class="text-muted uppercase">Team Code: </span>
           <span class="text-foreground">{@user.team.code}</span>
         </div>
@@ -81,7 +81,7 @@
         <h4 class="text-2xl mb-4 font-jersey10 uppercase">Team Members:</h4>
         <div class="space-y-3">
           <%= for member <- @user.team.members do %>
-            <div class="bg-surface rounded-lg p-4">
+            <div class="bg-surface pixel-corners p-4">
               <div class="flex flex-row justify-between items-center gap-4">
                 <div class="min-w-0">
                   <p class="font-semibold text-foreground text-lg flex flex-row items-center gap-2">

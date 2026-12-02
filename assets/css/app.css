@@ -46,9 +46,9 @@
   --color-warning-content: oklch(41% 0.112 45.904);
   --color-error: oklch(71% 0.194 13.428);
   --color-error-content: oklch(27% 0.105 12.094);
-  --radius-selector: 0.5rem;
-  --radius-field: 0.25rem;
-  --radius-box: 0.5rem;
+  --radius-selector: 0;
+  --radius-field: 0;
+  --radius-box: 0;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
@@ -512,16 +512,17 @@
   }
 }
 
-.input {
+/* Light fields: native date/time pickers and dropdowns must use the light
+   scheme, otherwise the dark theme draws their icons white on white. */
+.input, .textarea, .select {
   @apply bg-field text-field-content text-sm;
+  color-scheme: light;
 }
 
-.textarea {
-  @apply bg-field text-field-content text-sm;
-}
-
-.select {
-  @apply bg-field text-field-content text-sm;
+/* Dark fields, for dark surfaces such as the backoffice (<.input variant="dark">). */
+.input-dark, .textarea-dark, .select-dark {
+  @apply bg-background text-foreground border-line focus:border-primary focus-within:border-primary;
+  color-scheme: dark;
 }
 
 .label {
@@ -529,7 +530,7 @@
 }
 
 .checkbox {
-  @apply w-4 h-4 border border-line text-secondary rounded bg-field focus:ring-3 focus:ring-secondary;
+  @apply w-4 h-4 border border-line text-secondary bg-field focus:ring-3 focus:ring-secondary;
 }
 
 .checkbox:checked {

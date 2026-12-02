@@ -11,11 +11,11 @@ defmodule AresWeb.Components.CVUploader do
       <.live_file_input upload={@uploaders.cv} class="hidden" />
       <div
         :if={length(@uploaders.cv.entries) == 0}
-        class="group relative overflow-hidden rounded-sm border-2 border-line bg-surface"
+        class="group relative overflow-hidden border-2 border-line bg-surface"
         phx-drop-target={@uploaders.cv.ref}
       >
         <div class="px-4 py-6 text-center">
-          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-lg">
+          <div class="mx-auto flex h-12 w-12 items-center justify-center pixel-corners">
             <.icon
               name="hero-cloud-arrow-up"
               class="h-8 w-8 text-subtle transition-colors duration-200"
@@ -45,7 +45,7 @@ defmodule AresWeb.Components.CVUploader do
       <div class="mt-3 space-y-2">
         <%= for entry <- @uploaders.cv.entries do %>
           <%= for err <- upload_errors(@uploaders.cv, entry) do %>
-            <div class="rounded-sm border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
+            <div class="border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
               <div class="flex items-center gap-2">
                 <.icon name="hero-exclamation-circle" class="h-4 w-4 shrink-0" />
                 <span>{Phoenix.Naming.humanize(err)}</span>
@@ -53,7 +53,7 @@ defmodule AresWeb.Components.CVUploader do
             </div>
           <% end %>
           <div class="animate-in fade-in slide-in-from-top-2 duration-300">
-            <div class="rounded-sm border border-line bg-surface shadow-sm">
+            <div class="border border-line bg-surface shadow-sm">
               <div class="flex items-center gap-3 p-3">
                 <div class="min-w-0 flex-1">
                   <p class="truncate text-sm font-medium text-foreground">
@@ -81,7 +81,7 @@ defmodule AresWeb.Components.CVUploader do
                   phx-click="cancel-upload"
                   phx-value-ref={entry.ref}
                   aria-label="Remove file"
-                  class="shrink-0 rounded-sm p-1.5 text-subtle transition-colors hover:bg-surface-hover hover:text-error"
+                  class="shrink-0 pixel-corners p-1.5 text-subtle transition-colors hover:bg-surface-hover hover:text-error"
                 >
                   <.icon name="hero-x-mark" class="h-4 w-4" />
                 </button>

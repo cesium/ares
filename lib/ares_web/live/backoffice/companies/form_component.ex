@@ -32,9 +32,10 @@ defmodule AresWeb.Backoffice.CompaniesFormComponent do
       >
         <div>
           <div class="grid grid-cols-2 gap-5">
-            <.input field={@form[:name]} type="text" label="Name" required />
-            <.input field={@form[:url]} type="text" label="URL" />
+            <.input variant="dark" field={@form[:name]} type="text" label="Name" required />
+            <.input variant="dark" field={@form[:url]} type="text" label="URL" />
             <.input
+              variant="dark"
               field={@form[:type]}
               type="select"
               label="Type"
@@ -52,7 +53,7 @@ defmodule AresWeb.Backoffice.CompaniesFormComponent do
             </p>
             <.image_uploader
               class="w-full h-80"
-              image_class="h-80 p-16 bg-dark hover:bg-dark/90 w-full transition-colors rounded-xl"
+              image_class="h-80 p-16 bg-dark hover:bg-dark/90 w-full transition-colors pixel-corners"
               icon="hero-building-office"
               upload={@uploads.logo}
               image={Uploaders.Company.url({@company.logo, @company}, :original, signed: true)}

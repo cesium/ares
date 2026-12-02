@@ -57,8 +57,8 @@ defmodule AresWeb.Layouts do
   """
   def theme_toggle(assigns) do
     ~H"""
-    <div class="card relative flex flex-row items-center border-2 border-base-300 bg-base-300 rounded-full">
-      <div class="absolute w-1/3 h-full rounded-full border-1 border-base-200 bg-base-100 brightness-200 left-0 light:left-1/3 dark:left-2/3 transition-all" />
+    <div class="card relative flex flex-row items-center border-2 border-base-300 bg-base-300 pixel-corners">
+      <div class="absolute w-1/3 h-full pixel-corners border-1 border-base-200 bg-base-100 brightness-200 left-0 light:left-1/3 dark:left-2/3 transition-all" />
 
       <button
         class="flex p-2 cursor-pointer w-1/3"

@@ -47,7 +47,7 @@ defmodule AresWeb.Components.Navbar do
               m.style.top = r.bottom + 20 + 'px';
               m.style.right = document.documentElement.clientWidth - r.right + 'px';"
             class="size-10 cursor-pointer pixel-corners bg-foreground text-background hover:bg-muted transition-colors"
-            title={@user.name}
+            aria-label={"Account menu for #{@user.name}"}
           >
             {String.first(@user.name)}
           </button>
@@ -57,12 +57,13 @@ defmodule AresWeb.Components.Navbar do
             popover
             class="profile-menu w-48 py-2 pixel-corners bg-surface text-foreground font-jersey10 text-lg"
           >
+            <p class="truncate px-4 pt-1 pb-2 mb-1 border-b border-line">{@user.name}</p>
             <.link navigate="/app/profile" class="block px-4 py-1 text-muted hover:text-foreground">
               View profile
             </.link>
             <.link
               :if={User.admin?(@user)}
-              navigate="/backoffice/dashboard"
+              navigate="/backoffice/attendees"
               class="block px-4 py-1 text-muted hover:text-foreground"
             >
               Backoffice
@@ -110,7 +111,7 @@ defmodule AresWeb.Components.Navbar do
               <.nav_link class="py-1" {attrs}>{label}</.nav_link>
             </li>
             <li :if={User.admin?(@user)}>
-              <.nav_link class="py-1" navigate="/backoffice/dashboard">Backoffice</.nav_link>
+              <.nav_link class="py-1" navigate="/backoffice/attendees">Backoffice</.nav_link>
             </li>
           </ul>
         </nav>
@@ -158,6 +159,7 @@ defmodule AresWeb.Components.Navbar do
     [
       {"FAQs", [navigate: "/faqs"]},
       {"Gallery", [navigate: "/gallery"]},
+      {"Schedule", [navigate: "/schedule"]},
       user && {"Teams", [navigate: "/app/team-formation"]},
       {"Regulation", [href: "/docs/regulation.pdf", target: "_blank"]},
       {"Previous edition", [href: "https://2025.bugsbyte.org/"]}
