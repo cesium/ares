@@ -200,8 +200,8 @@
 /* Marquee (gallery strip): the content is rendered twice, so
    sliding the track left by half its width lands on an identical frame and
    the loop is seamless. Each copy must be wider than the viewport. Speed is
-   set per use with --marquee-duration. Pauses on hover; with reduced motion
-   it is a plain row scrolled by hand. */
+   set per use with --marquee-duration. Gently slows on hover via the .Gallery
+   hook; with reduced motion it is a plain row scrolled by hand. */
 .marquee {
   overflow-x: auto;
 }
@@ -213,21 +213,18 @@
 @media (prefers-reduced-motion: no-preference) {
   .marquee {
     overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   }
 
   .marquee-track {
-    animation: marquee var(--marquee-duration, 60s) linear infinite;
-  }
-
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
+    animation: marquee var(--marquee-duration, 40s) linear infinite;
   }
 }
 
 /* Gallery lens: the photo layer sits over the ASCII layer and only shows
-   through a window in the middle: half the screen on phones, one photo
-   wide (h-80 at 3:2) from sm up. With
-   reduced motion the strip doesn't move, so the photos simply show. */
+   through a window in the middle: one tile wide (max 21rem at 3:2 on h-56,
+   30rem at 3:2 on h-80 from sm up). With reduced motion the strip doesn't
+   move, so the photos simply show. */
 .gallery-lens {
   position: absolute;
   inset: 0;
@@ -236,10 +233,20 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .gallery-lens {
-    clip-path: inset(0 25%);
+    clip-path: inset(0 max(1.5rem, calc(50% - 10.5rem)));
     @variant sm {
       clip-path: inset(0 calc(50% - 15rem));
     }
+  }
+
+  .gallery-lens img {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .gallery-lens img[data-zoomed="true"] {
+    transform: scale(1.07);
+    transition: transform 3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
