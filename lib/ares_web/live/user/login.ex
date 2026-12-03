@@ -1,5 +1,5 @@
 defmodule AresWeb.UserLive.Login do
-  use AresWeb, :app_view
+  use AresWeb, :site_view
 
   import AresWeb.Components.Page
 

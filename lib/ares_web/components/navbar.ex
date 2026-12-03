@@ -57,7 +57,18 @@ defmodule AresWeb.Components.Navbar do
             class="inset-auto m-0 w-48 py-2 pixel-corners bg-surface text-foreground font-jersey10 text-lg"
           >
             <p class="truncate px-4 pt-1 pb-2 mb-1 border-b border-line">{@user.name}</p>
-            <.link navigate="/app/profile" class="block px-4 py-1 text-muted hover:text-foreground">
+            <.link
+              :if={@user.type == :attendee}
+              navigate="/app"
+              class="block px-4 py-1 text-muted hover:text-foreground"
+            >
+              App
+            </.link>
+            <.link
+              :if={@user.type == :attendee}
+              navigate="/app/profile"
+              class="block px-4 py-1 text-muted hover:text-foreground"
+            >
               View profile
             </.link>
             <.link
@@ -117,8 +128,21 @@ defmodule AresWeb.Components.Navbar do
 
         <div class="flex flex-col gap-4 px-2 text-xl">
           <%= if @user do %>
-            <.button navigate="/app/profile" variant="light" text="View profile" class="w-full" />
+            <.button
+              :if={@user.type == :attendee}
+              navigate="/app"
+              variant="light"
+              text="Open app"
+              class="w-full"
+            />
             <div class="flex gap-6 text-muted">
+              <.link
+                :if={@user.type == :attendee}
+                navigate="/app/profile"
+                class="hover:text-foreground"
+              >
+                Profile
+              </.link>
               <.link navigate="/users/settings" class="hover:text-foreground">Settings</.link>
               <.link href="/users/log-out" method="delete" class="hover:text-foreground">
                 Log out
@@ -157,7 +181,7 @@ defmodule AresWeb.Components.Navbar do
       {"FAQs", [navigate: "/faqs"]},
       {"Gallery", [navigate: "/gallery"]},
       {"Schedule", [navigate: "/schedule"]},
-      user && {"Teams", [navigate: "/app/team-formation"]},
+      user && user.type == :attendee && {"Teams", [navigate: "/app/team"]},
       {"Regulation", [href: "/docs/regulation.pdf", target: "_blank"]},
       {"Previous edition", [href: "https://2025.bugsbyte.org/"]}
     ]

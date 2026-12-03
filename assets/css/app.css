@@ -238,7 +238,15 @@
 }
 
 .alert {
-  @apply font-inter;
+  @apply font-inter pixel-corners rounded-none border-0 shadow-none;
+}
+
+.alert-error {
+  @apply bg-error/15 text-error;
+}
+
+.alert-outline {
+  @apply bg-surface text-muted;
 }
 
 .alert-info {

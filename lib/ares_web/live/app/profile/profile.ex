@@ -1,28 +1,18 @@
 defmodule AresWeb.AppLive.Profile do
   use AresWeb, :app_view
 
-  on_mount {AresWeb.UserAuth, :require_authenticated}
-
   alias Ares.Accounts
   alias Ares.Accounts.User
-  alias Ares.Teams
   alias AresWeb.Components.CVUploader
 
   @impl true
   def mount(_params, _session, %{assigns: %{current_scope: %{user: user}}} = socket)
       when not is_nil(user) do
-    team =
-      if user.team_id do
-        Teams.get_team!(user.team_id)
-      else
-        nil
-      end
-
     changeset = Accounts.change_user(%User{}, %{}, validate_unique: false)
 
     {:ok,
      socket
-     |> assign(user: Map.put(user, :team, team))
+     |> assign(user: user, current_page: :profile)
      |> assign_form(changeset)
      |> assign(:cv_uploading, false)
      |> assign(:cv_upload_error, nil)

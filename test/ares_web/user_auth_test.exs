@@ -25,8 +25,13 @@ defmodule AresWeb.UserAuthTest do
       conn = UserAuth.log_in_user(conn, user)
       assert token = get_session(conn, :user_token)
       assert get_session(conn, :live_socket_id) == "users_sessions:#{Base.url_encode64(token)}"
-      assert redirected_to(conn) == ~p"/"
+      assert redirected_to(conn) == ~p"/app"
       assert Accounts.get_user_by_session_token(token)
+    end
+
+    test "sends admins to the backoffice", %{conn: conn, user: user} do
+      conn = UserAuth.log_in_user(conn, %{user | type: :admin})
+      assert redirected_to(conn) == ~p"/backoffice/attendees"
     end
 
     test "clears everything previously stored in the session", %{conn: conn, user: user} do
@@ -310,7 +315,7 @@ defmodule AresWeb.UserAuthTest do
         |> get_session()
 
       assert {:halt, updated_socket} = UserAuth.on_mount(:require_admin, %{}, session, socket)
-      assert {:redirect, %{to: "/app/profile"}} = updated_socket.redirected
+      assert {:redirect, %{to: "/app"}} = updated_socket.redirected
     end
 
     test "redirects guests to log in", %{conn: conn, socket: socket} do

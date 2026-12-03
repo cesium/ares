@@ -1,5 +1,7 @@
 defmodule AresWeb.UserLive.Settings do
-  use AresWeb, :app_view
+  use AresWeb, :site_view
+
+  import AresWeb.Components.Page
 
   on_mount {AresWeb.UserAuth, :require_authenticated}
   on_mount {AresWeb.UserAuth, :require_sudo_mode}

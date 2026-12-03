@@ -6,6 +6,8 @@ defmodule AresWeb.BackofficeLive.Companies do
 
   @impl true
   def mount(_params, _session, socket) do
+    socket = assign(socket, :current_page, :companies)
+
     companies = Ares.Companies.list_companies() |> Enum.map(&{&1.id, &1})
 
     {:ok,

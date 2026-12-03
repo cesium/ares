@@ -5,6 +5,8 @@ defmodule AresWeb.BackofficeLive.Teams do
 
   @impl true
   def mount(_params, _session, socket) do
+    socket = assign(socket, :current_page, :teams)
+
     teams = Teams.list_teams_with_members()
 
     {:ok,

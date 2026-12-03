@@ -1,10 +1,7 @@
-<div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-28 lg:pt-28">
-  <div class="text-center mb-8">
-    <.header>
-      <h2 class="text-6xl font-jersey10">Account Settings</h2>
-      <p class="text-xl">Manage your account email address and password settings</p>
-    </.header>
-  </div>
+<.page title="Account Settings" width="narrow">
+  <:subtitle>Manage your email address and password</:subtitle>
+
+  <h2 class="text-2xl font-jersey10 uppercase mb-2">Email</h2>
 
   <.form
     for={@email_form}
@@ -23,7 +20,7 @@
     <.button variant="primary" phx-disable-with="Changing..." text="Change Email" />
   </.form>
 
-  <div class="divider" />
+  <h2 class="text-2xl font-jersey10 uppercase mt-12 mb-2">Password</h2>
 
   <.form
     for={@password_form}
@@ -57,4 +54,4 @@
     />
     <.button variant="primary" phx-disable-with="Saving..." text="Save Password" />
   </.form>
-</div>
+</.page>

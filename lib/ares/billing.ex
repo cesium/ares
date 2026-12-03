@@ -7,15 +7,19 @@ defmodule Ares.Billing do
 
   alias Ares.Repo
 
-  alias Ares.{Accounts, Teams}
   alias Ares.Billing.Payment
+  alias Ares.Teams
+  alias Ares.Teams.Team
 
   @pubsub Ares.PubSub
 
-  def start_payment(:mbway, team_id, order_data) do
-    team = Teams.get_team!(team_id)
-    leader = Accounts.get_user!(team.leader_id)
-    checkout_info = get_checkout_infomation(team_id)
+  @doc """
+  Starts an MB Way payment for the whole team. `team` must have `:members`
+  preloaded; the leader is the customer.
+  """
+  def start_payment(:mbway, %Team{} = team, order_data) do
+    leader = Enum.find(team.members, &(&1.id == team.leader_id))
+    checkout_info = checkout_information(team)
 
     midas_api_url = midas_api_url()
     ticket_product_id = ticket_product_id()
@@ -56,7 +60,7 @@ defmodule Ares.Billing do
                      phone_number: order_data["phone_number"]
                    },
                    message: "CeSIUM - BugsByte 2026 Tickets",
-                   extra_fields: %{team_id: team_id}
+                   extra_fields: %{team_id: team.id}
                  }
                }
              ) do
@@ -66,7 +70,7 @@ defmodule Ares.Billing do
                amount: checkout_info.total,
                order_id: body["id"],
                status: :pending,
-               team_id: team_id
+               team_id: team.id
              })}
 
           {:ok, %Req.Response{status: status, body: body}} ->
@@ -78,14 +82,10 @@ defmodule Ares.Billing do
     end
   end
 
-  def get_checkout_infomation(team_id) do
-    team = Teams.get_team!(team_id)
-
-    %{
-      quantity: length(team.members),
-      per_unit: get_ticket_price(),
-      total: length(team.members) * get_ticket_price()
-    }
+  @doc "Ticket count and price for a team with `:members` preloaded."
+  def checkout_information(%Team{members: members}) do
+    per_unit = get_ticket_price()
+    %{quantity: length(members), per_unit: per_unit, total: length(members) * per_unit}
   end
 
   defp get_ticket_price do

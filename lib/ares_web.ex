@@ -60,14 +60,34 @@ defmodule AresWeb do
 
   def landing_view, do: live_view(layout: {AresWeb.Layouts, :landing})
 
-  def app_view, do: live_view(layout: {AresWeb.Layouts, :app})
+  # Public pages that aren't the landing: auth and account settings.
+  def site_view, do: live_view(layout: {AresWeb.Layouts, :site})
+
+  # The pre-event funnel under /onboarding: form or join a team, then pay.
+  def onboarding_view do
+    quote do
+      unquote(live_view(layout: {AresWeb.Layouts, :site}))
+
+      on_mount {AresWeb.UserAuth, :require_attendee}
+
+      import AresWeb.Components.Page
+    end
+  end
+
+  # The attendee app under /app.
+  def app_view do
+    quote do
+      unquote(live_view(layout: {AresWeb.Layouts, :app}))
+
+      on_mount {AresWeb.UserAuth, :require_attendee}
+    end
+  end
 
   def backoffice_view do
     quote do
       unquote(live_view(layout: {AresWeb.Layouts, :backoffice}))
 
       on_mount {AresWeb.UserAuth, :require_admin}
-      on_mount {AresWeb.Components.Sidebar, :current_path}
 
       import AresWeb.Components.{BackofficeInfo, PaymentBadge}
     end

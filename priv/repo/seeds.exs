@@ -9,6 +9,7 @@ defmodule Ares.Repo.Seeds do
   def run do
     [
       "users.exs",
+      "teams.exs",
       "companies.exs",
       "activities.exs"
     ]

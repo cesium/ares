@@ -115,7 +115,7 @@
         <div class="mb-8">
           <.button
             variant="primary"
-            patch={~p"/app/team-formation/code?#{[tab: @tab]}"}
+            patch={~p"/onboarding/team/code?#{[tab: @tab]}"}
             class="w-full sm:w-auto"
             text="Use code"
             icon="hero-key"
@@ -164,7 +164,7 @@
               </div>
               <.button
                 variant="primary"
-                patch={~p"/app/team-formation/join?#{[tab: @tab, team: team.id]}"}
+                patch={~p"/onboarding/team/join?#{[tab: @tab, team: team.id]}"}
                 class="w-full sm:w-auto shrink-0"
                 text="Join"
                 icon="hero-user-plus"
@@ -192,7 +192,7 @@
   :if={@live_action == :join}
   id="join-team-modal"
   show
-  on_cancel={JS.patch(~p"/app/team-formation?#{[tab: @tab]}")}
+  on_cancel={JS.patch(~p"/onboarding/team?#{[tab: @tab]}")}
 >
   <div class="space-y-8 flex flex-col items-center">
     <div class="space-y-2 text-center">
@@ -213,7 +213,7 @@
       <.button
         variant="secondary"
         type="button"
-        phx-click={JS.patch(~p"/app/team-formation?#{[tab: @tab]}")}
+        phx-click={JS.patch(~p"/onboarding/team?#{[tab: @tab]}")}
         class="w-full sm:w-1/2"
         text="Cancel"
       />
@@ -225,7 +225,7 @@
   :if={@live_action == :code}
   id="join-by-code-modal"
   show
-  on_cancel={JS.patch(~p"/app/team-formation?#{[tab: @tab]}")}
+  on_cancel={JS.patch(~p"/onboarding/team?#{[tab: @tab]}")}
 >
   <div class="space-y-8">
     <div class="space-y-2">
@@ -253,7 +253,7 @@
         <.button
           variant="secondary"
           type="button"
-          phx-click={JS.patch(~p"/app/team-formation?#{[tab: @tab]}")}
+          phx-click={JS.patch(~p"/onboarding/team?#{[tab: @tab]}")}
           class="w-full sm:w-1/2"
           text="Cancel"
         />

@@ -5,6 +5,8 @@ defmodule AresWeb.BackofficeLive.Payments do
 
   @impl true
   def mount(_params, _session, socket) do
+    socket = assign(socket, :current_page, :payments)
+
     payments = Billing.list_payments_with_team()
     completed = Enum.filter(payments, &(&1.status == :completed))
 
