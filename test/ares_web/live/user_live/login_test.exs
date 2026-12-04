@@ -61,7 +61,7 @@ defmodule AresWeb.UserLive.LoginTest do
 
       conn = submit_form(form, conn)
 
-      assert redirected_to(conn) == ~p"/"
+      assert redirected_to(conn) == ~p"/app"
     end
 
     test "redirects to login page with a flash error if credentials are invalid", %{
@@ -103,7 +103,8 @@ defmodule AresWeb.UserLive.LoginTest do
     test "shows login page with email filled in", %{conn: conn, user: user} do
       {:ok, _lv, html} = live(conn, ~p"/log-in")
 
-      assert html =~ "You need to reauthenticate"
+      assert html =~ "Confirm it&#39;s you"
+      assert html =~ "log in again before changing your account settings"
       refute html =~ "Register"
       assert html =~ "Log in with email"
 

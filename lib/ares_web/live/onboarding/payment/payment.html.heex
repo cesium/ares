@@ -1,26 +1,13 @@
-<div class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto font-inter">
+<.page title={@team.name}>
+  <:subtitle>{if @step == :none, do: "Confirm your team", else: "Checkout"}</:subtitle>
+
   <%= if @step == :none do %>
-    <h3 class="text-3xl font-resegrg mb-2">{@team.name}</h3>
-    <p class="text-lg">To proceed with payment, please confirm your team members:</p>
-    <div class="mb-6 pb-6">
-      <div>
-        <div class="space-y-2 my-2">
-          <%= for member <- @team.members do %>
-            <div class="py-4">
-              <div class="flex flex-row justify-between items-center">
-                <div>
-                  <p class="font-semibold text-foreground text-lg flex flex-row items-center gap-2">
-                    {first_last_name(member.name)}
-                    <.icon :if={@team.leader_id == member.id} name="hero-star" />
-                  </p>
-                  <p class="text-muted">{member.email}</p>
-                </div>
-              </div>
-            </div>
-          <% end %>
-        </div>
+    <p class="font-inter text-lg">To proceed with payment, please confirm your team members:</p>
+    <div class="mb-6 pb-6 font-inter">
+      <div class="my-6">
+        <.team_members team={@team} current_user_id={@user.id} />
       </div>
-      <%= if reaches_limit_with_current_team?(@team.members) do %>
+      <%= if @over_capacity do %>
         <div class="alert alert-error mb-8">
           <.icon name="hero-exclamation-triangle" class="size-6 shrink-0" />
           <div>
@@ -40,7 +27,7 @@
       <div class="flex flex-row justify-between mt-8 gap-4">
         <.button
           variant="secondary"
-          patch={~p"/app/profile"}
+          navigate={~p"/app/team"}
           class="w-2/5"
           text="Cancel"
           icon="hero-arrow-left"
@@ -49,7 +36,7 @@
           variant="primary"
           class="w-2/5"
           phx-click="start-payment"
-          disabled={reaches_limit_with_current_team?(@team.members)}
+          disabled={@over_capacity}
           text="Confirm"
           icon="hero-arrow-right"
           icon_position="right"
@@ -58,7 +45,7 @@
     </div>
   <% end %>
   <%= if @step == :started do %>
-    <%= if reaches_limit_with_current_team?(@team.members) do %>
+    <%= if @over_capacity do %>
       <div class="alert alert-error mb-8">
         <.icon name="hero-exclamation-triangle" class="size-6 shrink-0" />
         <div>
@@ -68,10 +55,15 @@
         </div>
       </div>
     <% end %>
-    <.form for={@payment_form} phx-change="validate-payment" phx-submit="submit-payment">
-      <div class="flex flex-col sm:flex-row gap-8 min-h-[650px]">
+    <.form
+      for={@payment_form}
+      phx-change="validate-payment"
+      phx-submit="submit-payment"
+      class="font-inter"
+    >
+      <div class="flex flex-col sm:flex-row gap-8 min-h-162.5">
         <div class="w-full">
-          <h2 class="text-xl pb-2">Contact information</h2>
+          <h2 class="text-2xl font-jersey10 uppercase pb-2">Contact information</h2>
           <div class="w-full pb-6">
             <.input name="name" label="Name" value={@user.name} type="text" readonly />
             <.input
@@ -82,12 +74,12 @@
               readonly
             />
           </div>
-          <h2 class="text-xl pb-2">Billing information</h2>
+          <h2 class="text-2xl font-jersey10 uppercase pb-2">Billing information</h2>
           <div class="flex items-center gap-2">
             <input
               id="include-invoice-info"
               type="checkbox"
-              class="checkbox checkbox-primary"
+              class="checkbox checkbox-secondary"
               phx-click="toggle-invoice-info"
               checked={@include_invoice_info}
             />
@@ -103,13 +95,13 @@
               type="text"
             />
           </div>
-          <h2 class="text-xl pb-2 mt-6">Payment method</h2>
+          <h2 class="text-2xl font-jersey10 uppercase pb-2 mt-6">Payment method</h2>
           <div class="flex items-start gap-2">
             <input
               id="payment-method-mb-way"
               type="radio"
               name="payment_method"
-              class="radio radio-primary mt-1"
+              class="radio radio-secondary mt-1"
               value="mb_way"
               checked={@payment_method == "mb_way"}
             />
@@ -132,7 +124,7 @@
           </div>
         </div>
         <div class="w-full">
-          <h2 class="text-xl pb-2">Order summary</h2>
+          <h2 class="text-2xl font-jersey10 uppercase pb-2">Order summary</h2>
           <div class="mt-4">
             <div class="flex flex-row justify-between mb-2">
               <div>
@@ -148,13 +140,11 @@
           <.button
             variant="primary"
             class="w-full mt-6"
-            disabled={
-              !@payment_changeset.valid? || reaches_limit_with_current_team?(@team.members)
-            }
+            disabled={!@payment_changeset.valid? || @over_capacity}
             text="Complete payment"
           />
         </div>
       </div>
     </.form>
   <% end %>
-</div>
+</.page>

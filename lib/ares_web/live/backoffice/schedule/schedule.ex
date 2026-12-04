@@ -6,6 +6,8 @@ defmodule AresWeb.BackofficeLive.Schedule do
 
   @impl true
   def mount(_params, _session, socket) do
+    socket = assign(socket, :current_page, :schedule)
+
     {:ok, assign_activities(socket)}
   end
 

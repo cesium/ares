@@ -12,7 +12,7 @@ defmodule AresWeb.BackofficeLive.ScheduleTest do
 
   test "non-admins are redirected", %{conn: conn} do
     conn = log_in_user(conn, user_fixture())
-    assert {:error, {:redirect, %{to: "/app/profile"}}} = live(conn, ~p"/backoffice/schedule")
+    assert {:error, {:redirect, %{to: "/app"}}} = live(conn, ~p"/backoffice/schedule")
   end
 
   describe "as admin" do

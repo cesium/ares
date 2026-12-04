@@ -1,0 +1,60 @@
+<div class="max-w-5xl mx-auto page-px pt-8 pb-8 sm:pb-12 md:pb-16">
+  <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-8 mt-8 lg:mt-16 mb-12 text-center sm:text-left">
+    <div class="size-24 sm:size-32 shrink-0 pixel-corners bg-secondary text-secondary-content flex items-center justify-center">
+      <span class="font-jersey10 text-7xl sm:text-8xl leading-none">
+        {String.first(@user.name)}
+      </span>
+    </div>
+    <div class="min-w-0">
+      <h1 class="text-5xl md:text-6xl lg:text-7xl font-jersey10 mb-2 break-words">
+        {@user.name}
+      </h1>
+      <p class="text-xl sm:text-2xl text-muted break-all">{@user.email}</p>
+    </div>
+  </div>
+
+  <div class="font-inter">
+    <h2 class="text-3xl font-jersey10 uppercase">Upload your CV</h2>
+    <%= if @user.cv do %>
+      <div class="flex items-center gap-4 mt-2">
+        <p class="text-sm text-muted">Current: {@user.cv.file_name}</p>
+        <button
+          type="button"
+          class="text-sm link-inline cursor-pointer"
+          phx-click="remove-cv"
+          onclick="return confirm('Remove current CV?');"
+        >
+          Remove
+        </button>
+      </div>
+    <% end %>
+
+    <.form
+      for={@form}
+      id="profile_info_form"
+      phx-submit="save"
+      phx-change="validate"
+      class="font-inter mt-8"
+    >
+      <.live_component
+        module={CVUploader}
+        id="cv-uploader"
+        uploaders={@uploads}
+      />
+
+      <.button
+        variant="primary"
+        phx-disable-with="Saving..."
+        class="w-full mt-6"
+        disabled={@cv_uploading || @cv_upload_error}
+        text="Save"
+      />
+
+      <%= if @cv_upload_error do %>
+        <p class="text-sm text-error mt-2">
+          There was a problem with the uploaded CV. Please remove and re-upload or try a different file.
+        </p>
+      <% end %>
+    </.form>
+  </div>
+</div>

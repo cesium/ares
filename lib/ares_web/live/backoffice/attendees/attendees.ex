@@ -5,6 +5,8 @@ defmodule AresWeb.BackofficeLive.Attendees do
 
   @impl true
   def mount(_params, _session, socket) do
+    socket = assign(socket, :current_page, :attendees)
+
     attendees = Accounts.list_attendees()
 
     {:ok,

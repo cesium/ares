@@ -5,6 +5,8 @@ defmodule AresWeb.BackofficeLive.EventSettings do
 
   @impl true
   def mount(_params, _session, socket) do
+    socket = assign(socket, :current_page, :event_settings)
+
     {:ok,
      socket
      |> assign(:page_title, "Event Settings")

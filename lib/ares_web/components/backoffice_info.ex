@@ -22,7 +22,7 @@ defmodule AresWeb.Components.BackofficeInfo do
   def backoffice_info(assigns) do
     ~H"""
     <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6 font-inter">
-      <div :for={info <- @info} class="rounded-lg border border-line bg-background px-5 py-4">
+      <div :for={info <- @info} class="border border-line bg-background px-5 py-4">
         <dt class="text-xs uppercase tracking-widest text-subtle">{info.name}</dt>
         <dd class={["text-3xl font-jersey10 text-foreground mt-1", info[:class]]}>
           {render_slot(info)}

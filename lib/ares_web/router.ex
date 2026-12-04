@@ -63,12 +63,22 @@ defmodule AresWeb.Router do
       scope "/" do
         pipe_through :require_authenticated_user
 
-        live "/app/profile", AppLive.Profile, :index
-        live "/app/team-formation", AppLive.TeamFormation, :index
-        live "/app/team-formation/join", AppLive.TeamFormation, :join
-        live "/app/team-formation/code", AppLive.TeamFormation, :code
-        live "/app/payment", AppLive.Payment, :index
-        live "/app/payment/:id", AppLive.PaymentStatus, :index
+        # Attendee app: own layout and sidebar, like the backoffice.
+        scope "/app", AppLive do
+          live "/", Home, :index
+          live "/profile", Profile, :index
+          live "/team", Team, :index
+        end
+
+        # Pre-event funnel: form or join a team, then pay. Done once a team is paid.
+        scope "/onboarding", OnboardingLive do
+          live "/team", TeamFormation, :index
+          live "/team/join", TeamFormation, :join
+          live "/team/code", TeamFormation, :code
+          live "/payment", Payment, :index
+          live "/payment/:id", PaymentStatus, :index
+        end
+
         live "/users/settings", UserLive.Settings, :edit
         live "/users/settings/confirm-email/:token", UserLive.Settings, :confirm_email
 
@@ -85,6 +95,15 @@ defmodule AresWeb.Router do
           live "/schedule/:id/edit", Schedule, :edit
         end
       end
+    end
+
+    # Old paths still linked from already-sent reminder emails.
+    for {old, new} <- [
+          {"/app/team-formation", "/onboarding/team"},
+          {"/app/payment", "/onboarding/payment"}
+        ] do
+      get old, RedirectController, :show, assigns: %{to: new}
+      get "#{old}/*rest", RedirectController, :show, assigns: %{to: new}
     end
 
     post "/log-in", UserSessionController, :create

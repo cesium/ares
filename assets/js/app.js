@@ -41,7 +41,7 @@ const liveSocket = new LiveSocket("/live", Socket, {
 
 // Show progress bar on live navigation and form submits
 const themeColor = name => getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim()
-topbar.config({barColors: {0: themeColor("primary")}, shadowColor: themeColor("overlay")})
+topbar.config({barColors: {0: themeColor("secondary")}, shadowColor: themeColor("overlay")})
 window.addEventListener("phx:page-loading-start", _info => topbar.show(300))
 window.addEventListener("phx:page-loading-stop", ({detail}) => {
   topbar.hide()

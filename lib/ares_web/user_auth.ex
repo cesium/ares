@@ -40,7 +40,7 @@ defmodule AresWeb.UserAuth do
 
     conn
     |> create_or_extend_session(user, params)
-    |> redirect(to: user_return_to || signed_in_path(conn))
+    |> redirect(to: user_return_to || signed_in_path(conn, user))
   end
 
   @doc """
@@ -233,23 +233,11 @@ defmodule AresWeb.UserAuth do
     end
   end
 
-  def on_mount(:require_admin, params, session, socket) do
-    case on_mount(:require_authenticated, params, session, socket) do
-      {:cont, %{assigns: %{current_scope: %{user: %{type: :admin}}}} = socket} ->
-        {:cont, socket}
+  def on_mount(:require_admin, params, session, socket),
+    do: require_type(:admin, params, session, socket)
 
-      {:cont, socket} ->
-        socket =
-          socket
-          |> Phoenix.LiveView.put_flash(:error, "You don't have access to this page.")
-          |> Phoenix.LiveView.redirect(to: ~p"/app/profile")
-
-        {:halt, socket}
-
-      halt ->
-        halt
-    end
-  end
+  def on_mount(:require_attendee, params, session, socket),
+    do: require_type(:attendee, params, session, socket)
 
   def on_mount(:require_sudo_mode, _params, session, socket) do
     socket = mount_current_scope(socket, session)
@@ -277,6 +265,14 @@ defmodule AresWeb.UserAuth do
     end)
   end
 
+  # Where each kind of user lives: used after log in and when a user opens a
+  # section they can't access.
+  @home_paths %{admin: "/backoffice/attendees", attendee: "/app"}
+
+  @doc "Returns the home path of the given user."
+  def home_path(%Accounts.User{type: type}), do: Map.get(@home_paths, type, ~p"/")
+  def home_path(_), do: ~p"/"
+
   @doc "Returns the path to redirect to after log in."
   # the user was already logged in, redirect to settings
   def signed_in_path(%Plug.Conn{assigns: %{current_scope: %Scope{user: %Accounts.User{}}}}) do
@@ -284,6 +280,32 @@ defmodule AresWeb.UserAuth do
   end
 
   def signed_in_path(_), do: ~p"/"
+
+  defp signed_in_path(
+         %Plug.Conn{assigns: %{current_scope: %Scope{user: %Accounts.User{}}}} = conn,
+         _user
+       ),
+       do: signed_in_path(conn)
+
+  defp signed_in_path(_conn, user), do: home_path(user)
+
+  defp require_type(type, params, session, socket) do
+    case on_mount(:require_authenticated, params, session, socket) do
+      {:cont, %{assigns: %{current_scope: %{user: %{type: ^type}}}} = socket} ->
+        {:cont, socket}
+
+      {:cont, socket} ->
+        socket =
+          socket
+          |> Phoenix.LiveView.put_flash(:error, "You don't have access to this page.")
+          |> Phoenix.LiveView.redirect(to: home_path(socket.assigns.current_scope.user))
+
+        {:halt, socket}
+
+      halt ->
+        halt
+    end
+  end
 
   @doc """
   Plug for routes that require the user to be authenticated.

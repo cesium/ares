@@ -1,5 +1,7 @@
 defmodule AresWeb.UserLive.Registration do
-  use AresWeb, :app_view
+  use AresWeb, :site_view
+
+  import AresWeb.Components.Page
 
   alias Ares.Accounts
   alias Ares.Accounts.User

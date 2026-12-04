@@ -32,8 +32,8 @@
   --color-base-content: oklch(97.807% 0.029 256.847);
   --color-primary: #66B22E;
   --color-primary-content: oklch(98% 0.003 247.858);
-  --color-secondary: #2C0640;
-  --color-secondary-content: oklch(94% 0.028 342.258);
+  --color-secondary: #F5B73E;
+  --color-secondary-content: oklch(0% 0 0);
   --color-accent: oklch(77% 0.152 181.912);
   --color-accent-content: oklch(38% 0.063 188.416);
   --color-neutral: oklch(14% 0.005 285.823);
@@ -46,9 +46,9 @@
   --color-warning-content: oklch(41% 0.112 45.904);
   --color-error: oklch(71% 0.194 13.428);
   --color-error-content: oklch(27% 0.105 12.094);
-  --radius-selector: 0.5rem;
-  --radius-field: 0.25rem;
-  --radius-box: 0.5rem;
+  --radius-selector: 0;
+  --radius-field: 0;
+  --radius-box: 0;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
@@ -63,6 +63,8 @@
 
 /* Use the data attribute for dark mode  */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
+@custom-variant current (&[aria-current="page"]);
 
 /* Make LiveView wrapper divs transparent for layout */
 [data-phx-session], [data-phx-teleported-src] { display: contents }
@@ -118,136 +120,96 @@
   --font-jersey10: "Jersey 10", monospace;
   --font-inter: "Inter", sans-serif;
   --font-google-sans-code: "Google Sans Code", sans-serif;
+
+  --container-8xl: 100rem;
+
+  --text-hero: 11.8cqw;
+  --text-hero--line-height: 0.8;
+
+  --tracking-label: 0.3em;
+
+  --ease-lens: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-lens-slow: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
 }
 
-/* Canonical horizontal page padding. Every full-width page element
-   (navbar, footer, hero, sections) should use this and nothing else,
-   so the whole landing page lines up on one gutter. */
-.page-px {
+@utility grid-rows-collapsed {
+  grid-template-rows: 0fr;
+}
+@utility grid-rows-expanded {
+  grid-template-rows: 1fr;
+}
+
+@utility pixel-corners {
+  clip-path: polygon(
+    0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0,
+    calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px)
+  );
+  &:focus-visible {
+    outline-offset: -4px;
+  }
+}
+
+@utility container-size {
+  container-type: size;
+}
+
+@utility auto-rows-tile {
+  grid-auto-rows: 10rem;
+  @variant lg {
+    grid-auto-rows: 14rem;
+  }
+}
+
+@utility clip-lens {
+  clip-path: inset(0 max(1.5rem, calc(50% - 10.5rem)));
+  @variant sm {
+    clip-path: inset(0 calc(50% - 15rem));
+  }
+}
+
+@utility widen-on-scroll {
+  animation: widen linear both;
+  animation-timeline: scroll();
+  animation-range: 0 300px;
+  @variant max-sm {
+    animation-name: widen-x;
+  }
+}
+
+@utility link-inline {
+  @apply text-foreground underline decoration-secondary decoration-2 underline-offset-4 transition-colors hover:text-secondary;
+}
+
+@utility page-px {
   @apply px-12 md:px-24;
 }
 
+@keyframes widen {
+  from { max-width: 52rem; }
+}
+
+@keyframes widen-x {
+  from { margin-inline: 0; }
+}
+
+:focus-visible {
+  @apply outline-2 outline-secondary outline-offset-2;
+}
+
 ::selection {
-  background-color: var(--color-primary);
-  color: var(--color-background);
-}
-
-/* --- glitch / TV-static treatment for the stat band panels --- */
-@keyframes glitch-scan {
-  from { background-position: 0 0, 0 0; }
-  to { background-position: 0 -120px, 0 60px; }
-}
-
-@keyframes glitch-tear {
-  0%, 88%, 100% { opacity: 0; transform: translateX(0) scaleY(1); }
-  89% { opacity: 0.6; transform: translateX(-3%) scaleY(2.4); }
-  92% { opacity: 0.35; transform: translateX(4%) scaleY(1); }
-  95% { opacity: 0.5; transform: translateX(-2%) scaleY(3); }
-  97% { opacity: 0.25; transform: translateX(2%) scaleY(1); }
-}
-
-@keyframes glitch-text {
-  0%, 90%, 100% { text-shadow: none; transform: translate(0); }
-  91% { text-shadow: -3px 0 var(--glitch-color-b, var(--color-secondary)), 3px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(2px, -1px); }
-  93% { text-shadow: 3px 0 var(--glitch-color-b, var(--color-secondary)), -3px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(-2px, 1px); }
-  95% { text-shadow: -2px 0 var(--glitch-color-b, var(--color-secondary)), 2px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(1px, 0); }
-  97% { text-shadow: 2px 0 var(--glitch-color-a, var(--color-primary)), -2px 0 var(--glitch-color-b, var(--color-secondary)); transform: translate(-1px, 0); }
-}
-
-/* Thin animated glitch scanline, used as a section divider instead of a
-   static colored band. Reuses the same tear pattern as .glitch-panel::after. */
-.glitch-divider {
-  position: relative;
-  height: 3px;
-  overflow: hidden;
-  background: color-mix(in oklab, var(--color-foreground) 5%, transparent);
-}
-
-.glitch-divider::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--color-primary) 0 7px,
-    var(--color-secondary) 7px 12px,
-    var(--color-foreground) 12px 15px,
-    transparent 15px 26px
-  );
-  animation: glitch-tear 6s steps(1) infinite;
-}
-
-.glitch-panel {
-  position: relative;
-  overflow: hidden;
-}
-
-.glitch-panel::before {
-  content: "";
-  position: absolute;
-  inset: -20% 0;
-  pointer-events: none;
-  mix-blend-mode: overlay;
-  background-image:
-    repeating-linear-gradient(0deg, color-mix(in oklab, var(--color-background) 22%, transparent) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(0deg, color-mix(in oklab, var(--color-foreground) 7%, transparent) 0 2px, transparent 2px 11px);
-  background-size: 100% 120px, 100% 44px;
-  animation: glitch-scan 3s linear infinite;
-}
-
-.glitch-panel::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 38%;
-  height: 10%;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--glitch-color-a, var(--color-primary)) 0 7px,
-    var(--glitch-color-b, var(--color-secondary)) 7px 12px,
-    var(--color-foreground) 12px 15px,
-    transparent 15px 26px
-  );
-  animation: glitch-tear 6s steps(1) infinite;
-}
-
-.glitch-text {
-  animation: glitch-text 6s steps(1) infinite;
-}
-
-/* Hero title: glitches more often and for longer. */
-@keyframes glitch-text-hero {
-  0%, 60%, 100% { text-shadow: none; transform: translate(0); }
-  63% { text-shadow: -8px 0 var(--glitch-color-b, var(--color-secondary)), 8px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(6px, -2px); }
-  67% { text-shadow: 9px 0 var(--glitch-color-b, var(--color-secondary)), -9px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(-7px, 3px); }
-  71% { text-shadow: none; transform: translate(0); }
-  75% { text-shadow: -6px 0 var(--glitch-color-a, var(--color-primary)), 6px 0 var(--glitch-color-b, var(--color-secondary)); transform: translate(4px, 0); }
-  80% { text-shadow: 10px 0 var(--glitch-color-b, var(--color-secondary)), -10px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(-8px, -3px); }
-  85% { text-shadow: -7px 0 var(--glitch-color-b, var(--color-secondary)), 7px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(6px, 2px); }
-  89% { text-shadow: none; transform: translate(0); }
-  93% { text-shadow: 8px 0 var(--glitch-color-a, var(--color-primary)), -8px 0 var(--glitch-color-b, var(--color-secondary)); transform: translate(-5px, 2px); }
-  97% { text-shadow: -9px 0 var(--glitch-color-b, var(--color-secondary)), 9px 0 var(--glitch-color-a, var(--color-primary)); transform: translate(6px, -2px); }
-}
-
-.glitch-text-hero {
-  animation: glitch-text-hero 2.2s steps(1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glitch-panel::before,
-  .glitch-panel::after,
-  .glitch-text,
-  .glitch-text-hero {
-    animation: none;
-  }
-  .glitch-panel::after {
-    opacity: 0;
-  }
+  @apply bg-secondary text-secondary-content;
 }
 
 /* Light fields: native date/time pickers and dropdowns must use the light
@@ -259,7 +221,7 @@
 
 /* Dark fields, for dark surfaces such as the backoffice (<.input variant="dark">). */
 .input-dark, .textarea-dark, .select-dark {
-  @apply bg-background text-foreground border-line focus:border-primary focus-within:border-primary;
+  @apply bg-background text-foreground border-line focus:border-secondary focus-within:border-secondary;
   color-scheme: dark;
 }
 
@@ -268,32 +230,25 @@
 }
 
 .checkbox {
-  @apply w-4 h-4 border border-line text-primary rounded bg-field focus:ring-3 focus:ring-primary;
+  @apply w-4 h-4 border border-line text-secondary bg-field focus:ring-3 focus:ring-secondary;
 }
 
 .checkbox:checked {
-  @apply bg-primary border-transparent text-foreground;
+  @apply bg-secondary border-transparent text-secondary-content;
 }
 
 .alert {
-  @apply font-inter;
+  @apply font-inter pixel-corners rounded-none border-0 shadow-none;
+}
+
+.alert-error {
+  @apply bg-error/15 text-error;
+}
+
+.alert-outline {
+  @apply bg-surface text-muted;
 }
 
 .alert-info {
-  @apply bg-primary text-background border-transparent;
-}
-
-.squiggle-slow {
-  filter: url(#melt-flow-slow);
-  -webkit-filter: url(#melt-flow-slow);
-}
-
-.squiggle-medium {
-  filter: url(#melt-flow-medium);
-  -webkit-filter: url(#melt-flow-medium);
-}
-
-.squiggle-fast {
-  filter: url(#melt-flow-fast);
-  -webkit-filter: url(#melt-flow-fast);
+  @apply bg-secondary text-secondary-content border-transparent;
 }

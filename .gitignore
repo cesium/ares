@@ -40,3 +40,6 @@ npm-debug.log
 
 .env.*
 .env
+
+# Browser automation output (Playwright MCP screenshots, snapshots, logs)
+/.playwright-mcp/

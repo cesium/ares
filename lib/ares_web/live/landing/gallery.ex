@@ -18,4 +18,21 @@ defmodule AresWeb.LandingLive.Gallery do
 
     {:ok, assign(socket, :images, images)}
   end
+
+  defp tile_class(i, count) when i == count - 1 do
+    ["col-span-2 lg:col-span-full", rem(i, 8) == 0 && "row-span-2"]
+  end
+
+  defp tile_class(i, _count) do
+    [
+      rem(i, 8) == 0 && "col-span-2 row-span-2",
+      rem(i, 8) == 4 && "col-span-2",
+      case rem(i, 16) do
+        0 -> "lg:col-span-4"
+        n when n in [4, 11] -> "lg:col-span-4"
+        8 -> "lg:col-start-3 lg:col-span-4"
+        _ -> "lg:col-span-2"
+      end
+    ]
+  end
 end

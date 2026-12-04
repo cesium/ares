@@ -1,16 +1,17 @@
-<.page title="Log in">
-  <:subtitle :if={@current_scope}>
-    You need to reauthenticate to perform sensitive actions on your account.
-  </:subtitle>
+<.page title={if @current_scope, do: "Confirm it's you", else: "Log in"} width="narrow">
   <:subtitle :if={!@current_scope && Event.registrations_open?()}>
     Don't have an account? <.link
       navigate="/register"
-      class="font-semibold text-primary hover:underline"
+      class="link-inline"
       phx-no-format
     >Register</.link> to participate now.
   </:subtitle>
 
-  <div class="max-w-xl mx-auto space-y-4">
+  <div class="space-y-4">
+    <p :if={@current_scope} class="font-inter text-muted">
+      For your security, log in again before changing your account settings.
+    </p>
+
     <div :if={local_mail_adapter?()} class="alert alert-info">
       <.icon name="hero-information-circle" class="size-6 shrink-0" />
       <div>

@@ -12,7 +12,7 @@ defmodule AresWeb.Components.PaymentBadge do
   def payment_badge(assigns) do
     ~H"""
     <span class={[
-      "inline-flex items-center rounded-full px-3 py-1 text-xs uppercase tracking-widest",
+      "inline-flex items-center pixel-corners px-3 py-1 text-xs uppercase tracking-widest",
       color(@status)
     ]}>
       {@status |> to_string() |> String.capitalize()}

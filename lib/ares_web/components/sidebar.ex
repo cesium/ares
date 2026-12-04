@@ -1,6 +1,6 @@
 defmodule AresWeb.Components.Sidebar do
   @moduledoc """
-  Backoffice sidebar: static on desktop, a drawer on mobile.
+  Section sidebar (backoffice, app): static on desktop, a drawer on mobile.
   """
   use Phoenix.Component
 
@@ -8,37 +8,14 @@ defmodule AresWeb.Components.Sidebar do
 
   alias Phoenix.LiveView.JS
 
-  @pages [
-    %{title: "Attendees", icon: "hero-user-group", url: "/backoffice/attendees"},
-    %{title: "Teams", icon: "hero-users", url: "/backoffice/teams"},
-    %{title: "Payments", icon: "hero-credit-card", url: "/backoffice/payments"},
-    %{title: "Event Settings", icon: "hero-cog-6-tooth", url: "/backoffice/event_settings"},
-    %{title: "Companies", icon: "hero-building-office", url: "/backoffice/companies"},
-    %{title: "Schedule", icon: "hero-calendar-days", url: "/backoffice/schedule"}
-  ]
-
   @doc """
-  Tracks the current path so the sidebar can highlight the active page.
-  Used as `on_mount {AresWeb.Components.Sidebar, :current_path}`.
+  Renders a section's sidebar and the mobile drawer.
   """
-  def on_mount(:current_path, _params, _session, socket) do
-    {:cont,
-     Phoenix.LiveView.attach_hook(socket, :current_path, :handle_params, fn _params,
-                                                                            url,
-                                                                            socket ->
-       {:cont, assign(socket, :current_path, URI.parse(url).path)}
-     end)}
-  end
-
-  @doc """
-  Renders the backoffice sidebar and the mobile drawer.
-  """
+  attr :pages, :list, required: true, doc: "entries from `AresWeb.Config`"
+  attr :current_page, :atom, default: nil
   attr :user, :map, default: nil
-  attr :current_path, :string, default: nil
 
   def sidebar(assigns) do
-    assigns = assign(assigns, :pages, @pages)
-
     ~H"""
     <div
       id="mobile-sidebar-container"
@@ -47,14 +24,8 @@ defmodule AresWeb.Components.Sidebar do
       style="display: none;"
     >
       <div
-        id="sidebar-overlay"
-        class="fixed inset-0 h-full min-h-screen bg-overlay backdrop-blur-sm"
-        phx-click={hide_mobile_sidebar()}
-      >
-      </div>
-      <div
         id="mobile-sidebar"
-        class="relative flex-1 flex flex-col max-w-xs w-full pt-5 pb-4 bg-background border-r border-line rounded-r-lg h-dvh"
+        class="relative flex flex-col w-full h-dvh pt-5 pb-4 text-foreground bg-background"
       >
         <button
           type="button"
@@ -64,7 +35,7 @@ defmodule AresWeb.Components.Sidebar do
         >
           <.icon name="hero-x-mark" class="size-6" />
         </button>
-        <.sidebar_content pages={@pages} current_path={@current_path} user={@user} id="mobile" />
+        <.sidebar_content pages={@pages} current_page={@current_page} user={@user} id="mobile" />
       </div>
     </div>
 
@@ -73,7 +44,7 @@ defmodule AresWeb.Components.Sidebar do
         id="page-sidebar-desktop"
         class="flex flex-col w-64 pt-5 pb-4 bg-background border-r border-line"
       >
-        <.sidebar_content pages={@pages} current_path={@current_path} user={@user} id="desktop" />
+        <.sidebar_content pages={@pages} current_page={@current_page} user={@user} id="desktop" />
       </div>
     </div>
     """
@@ -99,13 +70,16 @@ defmodule AresWeb.Components.Sidebar do
 
   attr :id, :string, required: true
   attr :pages, :list, required: true
-  attr :current_path, :string, default: nil
+  attr :current_page, :atom, default: nil
   attr :user, :map, default: nil
 
   defp sidebar_content(assigns) do
     ~H"""
-    <.link navigate="/" class="flex items-center shrink-0 px-8 pt-4 pb-4">
-      <img src="/images/brand/logo-cesium.svg" alt="CeSIUM" class="w-full" />
+    <.link
+      navigate="/"
+      class="shrink-0 px-7 pt-4 pb-4 font-resegrg uppercase text-2xl text-foreground hover:text-secondary transition-colors"
+    >
+      BugsByte
     </.link>
 
     <div class="flex flex-col justify-between flex-1 h-0 overflow-y-auto">
@@ -113,11 +87,11 @@ defmodule AresWeb.Components.Sidebar do
         <.link
           :for={page <- @pages}
           navigate={page.url}
-          aria-current={active?(page, @current_path) && "page"}
+          aria-current={page.key == @current_page && "page"}
           class={[
-            "group flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors",
-            if(active?(page, @current_path),
-              do: "bg-surface-hover text-primary",
+            "group flex items-center px-3 py-2 text-sm font-medium pixel-corners transition-colors",
+            if(page.key == @current_page,
+              do: "bg-surface-hover text-secondary",
               else: "text-muted hover:bg-surface hover:text-foreground"
             )
           ]}
@@ -141,7 +115,7 @@ defmodule AresWeb.Components.Sidebar do
       <button
         id={@id}
         type="button"
-        class="w-full rounded-md border border-line px-3.5 py-3 text-left text-sm hover:bg-surface transition-colors"
+        class="w-full border border-line px-3.5 py-3 text-left text-sm hover:bg-surface transition-colors"
         phx-click={toggle_dropdown("##{@id}-dropdown")}
         aria-haspopup="true"
       >
@@ -159,7 +133,7 @@ defmodule AresWeb.Components.Sidebar do
       <div
         id={"#{@id}-dropdown"}
         phx-click-away={JS.hide(to: "##{@id}-dropdown")}
-        class="absolute left-0 right-0 bottom-full z-10 hidden mx-3 mb-1 overflow-hidden rounded-md border border-line bg-surface divide-y divide-line shadow-lg"
+        class="absolute left-0 right-0 bottom-full z-10 hidden mx-3 mb-1 overflow-hidden border border-line bg-surface divide-y divide-line shadow-lg"
         role="menu"
         aria-labelledby={@id}
       >
@@ -183,9 +157,6 @@ defmodule AresWeb.Components.Sidebar do
     """
   end
 
-  defp active?(_page, nil), do: false
-  defp active?(page, path), do: path == page.url or String.starts_with?(path, page.url <> "/")
-
   defp toggle_dropdown(to) do
     JS.toggle(
       to: to,
@@ -207,7 +178,7 @@ defmodule AresWeb.Components.Sidebar do
       display: "flex",
       time: 300,
       transition:
-        {"transition ease-in-out duration-300 transform", "-translate-x-full", "translate-x-0"}
+        {"transition ease-out duration-300 transform", "-translate-y-full", "translate-y-0"}
     )
   end
 
@@ -222,7 +193,7 @@ defmodule AresWeb.Components.Sidebar do
       to: "#mobile-sidebar",
       time: 300,
       transition:
-        {"transition ease-in-out duration-300 transform", "translate-x-0", "-translate-x-full"}
+        {"transition ease-in duration-300 transform", "translate-y-0", "-translate-y-full"}
     )
   end
 end

@@ -1,19 +1,20 @@
-defmodule AresWeb.AppLive.Payment do
-  use AresWeb, :app_view
+defmodule AresWeb.OnboardingLive.Payment do
+  use AresWeb, :onboarding_view
 
-  on_mount {AresWeb.UserAuth, :require_authenticated}
+  import AresWeb.Components.TeamMembers
 
   alias Ares.{Accounts, Billing, Event, Teams}
   alias Ecto.Changeset
 
   @impl true
+  def mount(_params, _session, %{assigns: %{current_scope: %{user: %{team_id: nil}}}} = socket) do
+    deny(socket, "Please join a team first.")
+  end
+
   def mount(_params, _session, %{assigns: %{current_scope: %{user: user}}} = socket) do
     team = Teams.get_team!(user.team_id)
 
     cond do
-      is_nil(team) ->
-        deny(socket, "Please join a team first.")
-
       length(team.members) < 2 ->
         deny(socket, "At least 2 team members are required to proceed with payment.")
 
@@ -23,18 +24,16 @@ defmodule AresWeb.AppLive.Payment do
       team.payment_status == :paid ->
         info(socket, "Your team has already completed the payment.")
 
-      payment_in_progress?(team) ->
-        info(
-          socket,
-          "A payment is already in progress for your team. Please complete it or contact support."
-        )
+      pending = pending_payment(team) ->
+        {:ok, redirect(socket, to: ~p"/onboarding/payment/#{pending.order_id}")}
 
       true ->
         {:ok,
          socket
          |> assign(:user, user)
          |> assign(:team, team)
-         |> assign(:checkout_information, Billing.get_checkout_infomation(team.id))
+         |> assign(:checkout_information, Billing.checkout_information(team))
+         |> assign(:over_capacity, over_capacity?(team))
          |> assign(:step, team.payment_status)
          |> assign(:include_invoice_info, false)
          |> assign(:iva_number, "")
@@ -81,9 +80,10 @@ defmodule AresWeb.AppLive.Payment do
 
   @impl true
   def handle_event("submit-payment", %{"payment" => payment_params}, socket) do
-    if reaches_limit_with_current_team?(socket.assigns.team.members) do
+    if over_capacity?(socket.assigns.team) do
       {:noreply,
        socket
+       |> assign(:over_capacity, true)
        |> put_flash(
          :error,
          "Your team exceeds the total capacity for the event. You cannot complete the payment."
@@ -105,9 +105,9 @@ defmodule AresWeb.AppLive.Payment do
           "tax_id" => if(socket.assigns.include_invoice_info, do: iva_number, else: "")
         }
 
-        case Billing.start_payment(:mbway, socket.assigns.team.id, order_data) do
+        case Billing.start_payment(:mbway, socket.assigns.team, order_data) do
           {:ok, {:ok, payment}} ->
-            {:noreply, push_navigate(socket, to: ~p"/app/payment/#{payment.order_id}")}
+            {:noreply, push_navigate(socket, to: ~p"/onboarding/payment/#{payment.order_id}")}
 
           {:error, _reason} ->
             {:noreply,
@@ -123,9 +123,10 @@ defmodule AresWeb.AppLive.Payment do
 
   @impl true
   def handle_event("start-payment", _params, %{assigns: %{step: :none, team: team}} = socket) do
-    if reaches_limit_with_current_team?(socket.assigns.team.members) do
+    if over_capacity?(team) do
       {:noreply,
        socket
+       |> assign(:over_capacity, true)
        |> put_flash(
          :error,
          "Your team exceeds the total capacity for the event. You cannot proceed to payment."
@@ -139,7 +140,7 @@ defmodule AresWeb.AppLive.Payment do
           {:noreply,
            socket
            |> put_flash(:error, "Failed to start confirm team data. Please try again later.")
-           |> redirect(to: ~p"/app/profile")}
+           |> redirect(to: ~p"/app/team")}
       end
     end
   end
@@ -218,22 +219,22 @@ defmodule AresWeb.AppLive.Payment do
     {:ok,
      socket
      |> put_flash(:error, message)
-     |> redirect(to: ~p"/app/profile")}
+     |> redirect(to: ~p"/app/team")}
   end
 
   defp info(socket, message) do
     {:ok,
      socket
      |> put_flash(:info, message)
-     |> redirect(to: ~p"/app/profile")}
+     |> redirect(to: ~p"/app/team")}
   end
 
-  defp payment_in_progress?(team) do
-    Billing.list_payments_by_team(team.id)
-    |> Enum.any?(fn payment -> payment.status == :pending end)
+  defp pending_payment(team) do
+    Enum.find(Billing.list_payments_by_team(team.id), &(&1.status == :pending))
   end
 
-  defp reaches_limit_with_current_team?(team_members) do
+  # Two count queries: call on mount and right before acting, never from the template.
+  defp over_capacity?(%{members: team_members}) do
     attendees_with_paid_team = Accounts.count_attendees_with_paid_team()
     Event.attendees_limit_reached?(attendees_with_paid_team + Enum.count(team_members))
   end

@@ -1,19 +1,19 @@
-<.page title="Gallery">
+<.page title="Gallery" width="wide">
   <:subtitle>
-    Checkout some of the best moments from <span class="text-primary">BugsByte</span>.
+    Some of the best moments from past editions of BugsByte.
   </:subtitle>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+  <div class="grid grid-cols-2 auto-rows-tile grid-flow-row-dense gap-2 lg:grid-cols-6 lg:gap-4 max-sm:-mx-8 sm:mx-auto sm:max-w-full motion-safe:widen-on-scroll">
     <div
-      :for={image_path <- @images}
-      class="aspect-video bg-surface rounded-none overflow-hidden group cursor-pointer"
+      :for={{image_path, i} <- Enum.with_index(@images)}
+      class={["bg-surface overflow-hidden", tile_class(i, length(@images))]}
     >
       <img
         src={image_path}
         alt=""
         loading="lazy"
         decoding="async"
-        class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+        class="w-full h-full object-cover"
       />
     </div>
   </div>

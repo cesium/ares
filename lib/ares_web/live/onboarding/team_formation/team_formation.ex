@@ -1,19 +1,7 @@
-defmodule AresWeb.AppLive.TeamFormation do
-  use AresWeb, :app_view
-
-  on_mount {AresWeb.UserAuth, :require_authenticated}
-
-  import AresWeb.Components.Page
+defmodule AresWeb.OnboardingLive.TeamFormation do
+  use AresWeb, :onboarding_view
 
   alias Ares.Teams
-
-  @impl true
-  def mount(_params, _session, %{assigns: %{current_scope: %{user: %{type: :admin}}}} = socket) do
-    {:ok,
-     socket
-     |> put_flash(:error, "Admins cannot join teams.")
-     |> redirect(to: ~p"/app/profile")}
-  end
 
   @impl true
   def mount(
@@ -25,7 +13,7 @@ defmodule AresWeb.AppLive.TeamFormation do
     {:ok,
      socket
      |> put_flash(:error, "You are already in a team.")
-     |> redirect(to: ~p"/app/profile")}
+     |> redirect(to: ~p"/app/team")}
   end
 
   @impl true
@@ -60,7 +48,7 @@ defmodule AresWeb.AppLive.TeamFormation do
       nil ->
         socket
         |> put_flash(:error, "This team is no longer available.")
-        |> push_patch(to: ~p"/app/team-formation?#{[tab: tab]}")
+        |> push_patch(to: ~p"/onboarding/team?#{[tab: tab]}")
 
       team ->
         socket
@@ -84,7 +72,7 @@ defmodule AresWeb.AppLive.TeamFormation do
         {:noreply,
          socket
          |> put_flash(:info, "Team created successfully!")
-         |> push_navigate(to: ~p"/app/profile")}
+         |> push_navigate(to: ~p"/app/team")}
 
       {:error, %Ecto.Changeset{} = changeset} ->
         {:noreply, assign_form(socket, changeset)}
@@ -101,7 +89,7 @@ defmodule AresWeb.AppLive.TeamFormation do
         {:noreply,
          socket
          |> put_flash(:info, "Successfully joined the team!")
-         |> push_navigate(to: ~p"/app/profile")}
+         |> push_navigate(to: ~p"/app/team")}
 
       {:error, reason} ->
         code_form =
@@ -118,7 +106,7 @@ defmodule AresWeb.AppLive.TeamFormation do
         {:noreply,
          socket
          |> put_flash(:info, "Successfully joined the team!")
-         |> push_navigate(to: ~p"/app/profile")}
+         |> push_navigate(to: ~p"/app/team")}
 
       {:error, reason} ->
         {:noreply,
