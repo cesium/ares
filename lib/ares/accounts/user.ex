@@ -21,6 +21,7 @@ defmodule Ares.Accounts.User do
     field :password, :string, virtual: true, redact: true
     field :hashed_password, :string, redact: true
     field :confirmed_at, :utc_datetime
+    field :checked_in_at, :utc_datetime
     field :authenticated_at, :utc_datetime, virtual: true
 
     field :cv, Ares.Uploaders.CV.Type
@@ -186,6 +187,25 @@ defmodule Ares.Accounts.User do
   def confirm_changeset(user) do
     now = DateTime.utc_now(:second)
     change(user, confirmed_at: now)
+  end
+
+  @doc """
+  Checks in the user by setting `checked_in_at`
+  """
+  def check_in_changeset(%Ares.Accounts.User{checked_in_at: nil} = user) do
+    now = DateTime.utc_now(:second)
+    change(user, checked_in_at: now)
+  end
+
+  def check_in_changeset(%Ares.Accounts.User{} = user) do
+    change(user)
+  end
+
+  @doc """
+  Undoes a user's check-in by clearing `checked_in_at`.
+  """
+  def undo_check_in_changeset(%Ares.Accounts.User{} = user) do
+    change(user, checked_in_at: nil)
   end
 
   @doc """
