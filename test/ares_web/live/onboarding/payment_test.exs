@@ -98,4 +98,73 @@ defmodule AresWeb.OnboardingLive.PaymentTest do
 
     assert_redirect(view, "/app/team")
   end
+
+  describe "checkout" do
+    setup %{user: user} do
+      team = Ares.TeamsFixtures.team_fixture(%{leader_id: user.id, payment_status: :none})
+      {:ok, _} = Ares.Accounts.update_user_team(user, %{team_id: team.id})
+
+      {:ok, _} =
+        Ares.Accounts.update_user_team(Ares.AccountsFixtures.user_fixture(), %{team_id: team.id})
+
+      %{team: team}
+    end
+
+    test "confirming the team moves it to checkout", %{conn: conn, team: team} do
+      {:ok, view, _html} = live(conn, ~p"/onboarding/payment")
+
+      assert render_click(view, "start-payment") =~ "Complete payment"
+      assert Ares.Teams.get_team!(team.id).payment_status == :started
+    end
+
+    test "confirming an over-capacity team is refused", %{conn: conn, team: team} do
+      {:ok, view, _html} = live(conn, ~p"/onboarding/payment")
+      Ares.Event.change_attendees_limit(1)
+
+      assert render_click(view, "start-payment") =~ "exceeds the total capacity"
+      assert Ares.Teams.get_team!(team.id).payment_status == :none
+    end
+
+    test "rejects an invalid phone and NIF", %{conn: conn} do
+      view = checkout(conn)
+
+      html = render_change(view, "validate-payment", %{payment: %{mb_way_phone: "123"}})
+      assert html =~ "invalid phone number"
+
+      render_click(view, "toggle-invoice-info")
+
+      html =
+        render_change(view, "validate-payment", %{
+          payment: %{mb_way_phone: "912345678", iva_number: "123456780"}
+        })
+
+      assert html =~ "invalid NIF"
+      refute html =~ "invalid phone number"
+    end
+
+    test "an invalid submission stays on the form", %{conn: conn, team: team} do
+      view = checkout(conn)
+
+      assert render_submit(view, "submit-payment", %{payment: %{mb_way_phone: "123"}}) =~
+               "invalid phone number"
+
+      assert Ares.Billing.list_payments_by_team(team.id) == []
+    end
+
+    test "a missing Midas API key keeps the form filled in", %{conn: conn, team: team} do
+      view = checkout(conn)
+
+      html = render_submit(view, "submit-payment", %{payment: %{mb_way_phone: "912345678"}})
+
+      assert html =~ "Failed to start payment"
+      assert html =~ "912345678"
+      assert Ares.Billing.list_payments_by_team(team.id) == []
+    end
+  end
+
+  defp checkout(conn) do
+    {:ok, view, _html} = live(conn, ~p"/onboarding/payment")
+    render_click(view, "start-payment")
+    view
+  end
 end
