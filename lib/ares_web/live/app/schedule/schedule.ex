@@ -1,6 +1,8 @@
 defmodule AresWeb.AppLive.Schedule do
   use AresWeb, :app_view
 
+  on_mount {AresWeb.UserAuth, :require_paid}
+
   alias Ares.Schedule
 
   @impl true

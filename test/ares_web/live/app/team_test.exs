@@ -18,11 +18,10 @@ defmodule AresWeb.AppLive.TeamTest do
   end
 
   describe "/app" do
-    test "an unpaid team is told to pay", %{conn: conn, user: user} do
+    test "an unpaid team is redirected to the no-access page", %{conn: conn, user: user} do
       join_team(user, %{payment_status: :none})
 
-      {:ok, _view, html} = live(conn, ~p"/app")
-      assert html =~ "still needs to pay"
+      assert {:error, {:redirect, %{to: "/app/no-access"}}} = live(conn, ~p"/app")
     end
 
     test "a paid team is registered", %{conn: conn, user: user} do
@@ -35,27 +34,13 @@ defmodule AresWeb.AppLive.TeamTest do
   end
 
   describe "/app/team" do
-    test "a team with one member must grow before paying", %{conn: conn, user: user} do
-      join_team(user, %{leader_id: user.id, payment_status: :none})
-
-      {:ok, _view, html} = live(conn, ~p"/app/team")
-      assert html =~ "at least 2 members"
-      refute html =~ ~s(href="/onboarding/payment")
-    end
-
-    test "the leader of a full team can pay", %{conn: conn, user: user} do
+    test "a team that still needs to pay is redirected to the no-access page", %{
+      conn: conn,
+      user: user
+    } do
       user |> join_team(%{leader_id: user.id, payment_status: :none}) |> add_member()
 
-      {:ok, _view, html} = live(conn, ~p"/app/team")
-      assert html =~ ~s(href="/onboarding/payment")
-    end
-
-    test "a non-leader waits for the leader", %{conn: conn, user: user} do
-      user |> join_team(%{payment_status: :none}) |> add_member()
-
-      {:ok, _view, html} = live(conn, ~p"/app/team")
-      assert html =~ "Waiting for your team leader"
-      refute html =~ ~s(href="/onboarding/payment")
+      assert {:error, {:redirect, %{to: "/app/no-access"}}} = live(conn, ~p"/app/team")
     end
 
     test "a paid team sees no payment banner or code", %{conn: conn, user: user} do

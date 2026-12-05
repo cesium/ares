@@ -2,10 +2,15 @@ defmodule AresWeb.AppLive.ScheduleTest do
   use AresWeb.ConnCase, async: true
 
   import Phoenix.LiveViewTest
+  import Ares.BillingFixtures
   import Ares.ScheduleFixtures
+  import Ares.TeamsFixtures
 
-  describe "when logged in" do
-    setup :register_and_log_in_user
+  alias Ares.Accounts
+  alias Ares.Billing
+
+  describe "with a paid team" do
+    setup [:register_and_log_in_user, :confirm_payment]
 
     test "renders the schedule page with a day panel", %{conn: conn} do
       {:ok, view, html} = live(conn, ~p"/app/schedule")
@@ -34,5 +39,14 @@ defmodule AresWeb.AppLive.ScheduleTest do
   test "redirects anonymous visitors to the login page", %{conn: conn} do
     assert {:error, {:redirect, %{to: to}}} = live(conn, ~p"/app/schedule")
     assert to =~ "/log-in"
+  end
+
+  defp confirm_payment(%{user: user}) do
+    team = team_fixture()
+    {:ok, _} = Accounts.update_user_team(user, %{team_id: team.id})
+    payment_fixture(%{order_id: "order-paid", team_id: team.id})
+    Billing.mark_payment_completed("order-paid")
+
+    %{}
   end
 end
