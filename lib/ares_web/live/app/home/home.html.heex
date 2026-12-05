@@ -2,39 +2,10 @@
   <:subtitle>Welcome to the BugsByte app</:subtitle>
 
   <div class="font-inter p-6 pixel-corners bg-surface flex flex-col sm:flex-row sm:items-center gap-4">
-    <%= cond do %>
-      <% is_nil(@team) -> %>
-        <.icon name="hero-users" class="size-10 shrink-0 text-secondary" />
-        <p class="text-lg">
-          You're not in a team yet. Create or join one to take part in the event.
-        </p>
-        <.button
-          variant="primary"
-          navigate={~p"/onboarding/team"}
-          text="Find a team"
-          icon="hero-arrow-right"
-          icon_position="right"
-          class="sm:ml-auto shrink-0"
-        />
-      <% @team.payment_status != :paid -> %>
-        <.icon name="hero-banknotes" class="size-10 shrink-0 text-secondary" />
-        <p class="text-lg">
-          <b>{@team.name}</b> still needs to pay to secure its spot.
-        </p>
-        <.button
-          variant="primary"
-          navigate={~p"/app/team"}
-          text="Go to your team"
-          icon="hero-arrow-right"
-          icon_position="right"
-          class="sm:ml-auto shrink-0"
-        />
-      <% true -> %>
-        <.icon name="hero-check-circle" class="size-10 shrink-0 text-secondary" />
-        <p class="text-lg">
-          <b>{@team.name}</b> is registered. See you at the event!
-        </p>
-        <span class="sm:ml-auto"><.payment_badge status={@team.payment_status} /></span>
-    <% end %>
+    <.icon name="hero-check-circle" class="size-10 shrink-0 text-secondary" />
+    <p class="text-lg">
+      <b>{@team.name}</b> is registered. See you at the event!
+    </p>
+    <span class="sm:ml-auto"><.payment_badge status={@team.payment_status} /></span>
   </div>
 </.page>

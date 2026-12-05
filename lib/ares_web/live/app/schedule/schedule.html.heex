@@ -1,0 +1,38 @@
+<div class="bg-[#050505] text-[#F7F7F2] text-sm">
+  <header class="border-b border-[#262626] pb-8">
+    <div>
+      <div class="text-[#F4B63F] tracking-[0.12em] uppercase text-xs">Schedule</div>
+      <h1 class="mt-2 font-jersey10 text-[56px] leading-[1.1] uppercase max-lg:text-[40px]">
+        Schedule
+      </h1>
+      <p class="mt-2 text-[#A3A39B]">Everything happening at BugsByte, day by day.</p>
+    </div>
+  </header>
+
+  <p :if={@days == []} class="mt-2 text-[#A3A39B]">The schedule will be announced soon.</p>
+
+  <section :if={@days != []} class="grid grid-cols-3 max-md:grid-cols-1 gap-4 mt-8">
+    <div
+      :for={day <- @days}
+      class="border border-[#262626] bg-[#0D0D0D] p-6 flex flex-col gap-3.5"
+    >
+      <h3 class="font-jersey10 text-xl tracking-[0.08em] text-[#F4B63F] uppercase border-b border-[#262626] pb-3.5">
+        {Calendar.strftime(day, "%a %d %b")}
+      </h3>
+      <div
+        :for={activity <- @activities_by_day[day]}
+        class="flex items-center gap-3 min-h-11 border-b border-dashed border-[#262626] last:border-b-0"
+      >
+        <span class={[
+          "size-2.5 rounded-full border-2 border-[#F4B63F] shrink-0",
+          activity == @next_activity && "bg-[#F4B63F]"
+        ]}>
+        </span>
+        <span class="text-[#F4B63F] shrink-0 font-google-sans-code">
+          {Calendar.strftime(activity.time, "%H:%M")}
+        </span>
+        {activity.title}
+      </div>
+    </div>
+  </section>
+</div>

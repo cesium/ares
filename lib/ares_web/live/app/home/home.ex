@@ -3,12 +3,12 @@ defmodule AresWeb.AppLive.Home do
 
   import AresWeb.Components.{Page, PaymentBadge}
 
+  on_mount {AresWeb.UserAuth, :require_paid}
+
   alias Ares.Teams
 
   @impl true
   def mount(_params, _session, %{assigns: %{current_scope: %{user: user}}} = socket) do
-    team = user.team_id && Teams.get_team!(user.team_id)
-
-    {:ok, assign(socket, user: user, team: team, current_page: :home)}
+    {:ok, assign(socket, user: user, team: Teams.get_team!(user.team_id), current_page: :home)}
   end
 end

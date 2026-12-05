@@ -25,9 +25,8 @@ defmodule AresWeb.OnboardingLive.PaymentTest do
              live(conn, ~p"/onboarding/payment/#{payment.order_id}")
   end
 
-  test "app home shows the next step for a teamless attendee", %{conn: conn} do
-    {:ok, _view, html} = live(conn, ~p"/app")
-    assert html =~ "/onboarding/team"
+  test "the app redirects teamless attendees to the no-access page", %{conn: conn} do
+    assert {:error, {:redirect, %{to: "/app/no-access"}}} = live(conn, ~p"/app")
   end
 
   test "the app is for attendees only", %{conn: conn} do
@@ -62,9 +61,8 @@ defmodule AresWeb.OnboardingLive.PaymentTest do
              live(log_in_user(conn, admin), ~p"/onboarding/team")
   end
 
-  test "team page invites a teamless user to onboarding", %{conn: conn} do
-    {:ok, _view, html} = live(conn, ~p"/app/team")
-    assert html =~ "/onboarding/team"
+  test "the team page redirects teamless attendees to the no-access page", %{conn: conn} do
+    assert {:error, {:redirect, %{to: "/app/no-access"}}} = live(conn, ~p"/app/team")
   end
 
   test "old links redirect, keeping subpaths and query", %{conn: conn} do
