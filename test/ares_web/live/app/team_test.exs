@@ -24,12 +24,11 @@ defmodule AresWeb.AppLive.TeamTest do
       assert {:error, {:redirect, %{to: "/app/no-access"}}} = live(conn, ~p"/app")
     end
 
-    test "a paid team is registered", %{conn: conn, user: user} do
+    test "a paid team reaches the home", %{conn: conn, user: user} do
       join_team(user, %{payment_status: :paid})
 
       {:ok, _view, html} = live(conn, ~p"/app")
-      assert html =~ "is registered"
-      refute html =~ "still needs to pay"
+      assert html =~ "Welcome to the BugsByte app."
     end
   end
 
