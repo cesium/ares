@@ -246,7 +246,7 @@ defmodule AresWeb.UserAuth do
   def on_mount(:require_paid, _params, _session, socket) do
     user = socket.assigns.current_scope.user
 
-    if user.team_id && Teams.get_team!(user.team_id).payment_status == :paid do
+    if Teams.paid_attendee?(user) do
       {:cont, socket}
     else
       {:halt, Phoenix.LiveView.redirect(socket, to: ~p"/app/no-access")}
