@@ -321,6 +321,42 @@ defmodule Ares.Accounts do
     |> Repo.update()
   end
 
+  @doc """
+  Checks in a user.
+
+  ## Example
+
+      iex> check_in_user(user)
+      {:ok, %User{}}
+
+      iex> check_in_user(invalid_user)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def check_in_user(%User{} = user) do
+    user
+    |> User.check_in_changeset()
+    |> Repo.update()
+  end
+
+  @doc """
+  Undoes a user's check-in
+
+  ## Examples
+
+      iex> undo_check_in(user)
+      {:ok, %User{}}
+
+      iex> undo_check_in(invalid_user)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def undo_check_in(%User{} = user) do
+    user
+    |> User.undo_check_in_changeset()
+    |> Repo.update()
+  end
+
   ## Session
 
   @doc """
