@@ -1,6 +1,8 @@
 defmodule AresWeb.AppLive.Profile do
   use AresWeb, :app_view
 
+  on_mount {AresWeb.UserAuth, :require_paid}
+
   alias Ares.Accounts
   alias Ares.Accounts.User
   alias AresWeb.Components.CVUploader

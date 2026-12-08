@@ -1,0 +1,38 @@
+<div class="bg-background text-foreground text-sm">
+  <header class="border-b border-line pb-8">
+    <div>
+      <div class="text-secondary tracking-[0.12em] uppercase text-xs">Schedule</div>
+      <h1 class="mt-2 font-jersey10 text-[56px] leading-[1.1] uppercase max-lg:text-[40px]">
+        Schedule
+      </h1>
+      <p class="mt-2 text-muted">Everything happening at BugsByte, day by day.</p>
+    </div>
+  </header>
+
+  <p :if={@days == []} class="mt-2 text-muted">The schedule will be announced soon.</p>
+
+  <section :if={@days != []} class="grid grid-cols-3 max-md:grid-cols-1 gap-4 mt-8">
+    <div
+      :for={day <- @days}
+      class="border border-line bg-surface p-6 flex flex-col gap-3.5"
+    >
+      <h3 class="font-jersey10 text-xl tracking-[0.08em] text-secondary uppercase border-b border-line pb-3.5">
+        {Calendar.strftime(day, "%a %d %b")}
+      </h3>
+      <div
+        :for={activity <- @activities_by_day[day]}
+        class="flex items-center gap-3 min-h-11 border-b border-dashed border-line last:border-b-0"
+      >
+        <span class={[
+          "size-2.5 rounded-full border-2 border-secondary shrink-0",
+          activity == @next_activity && "bg-secondary"
+        ]}>
+        </span>
+        <span class="text-secondary shrink-0 font-google-sans-code">
+          {Calendar.strftime(activity.time, "%H:%M")}
+        </span>
+        {activity.title}
+      </div>
+    </div>
+  </section>
+</div>

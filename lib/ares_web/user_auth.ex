@@ -9,6 +9,7 @@ defmodule AresWeb.UserAuth do
 
   alias Ares.Accounts
   alias Ares.Accounts.Scope
+  alias Ares.Teams
 
   # Make the remember me cookie valid for 14 days. This should match
   # the session validity setting in UserToken.
@@ -196,6 +197,9 @@ defmodule AresWeb.UserAuth do
       on user_token.
       Redirects to login page if there's no logged user.
 
+    * `:require_paid` - Requires the attendee's team to have a confirmed payment.
+      Must run after `:require_attendee`. Redirects to the no-access page otherwise.
+
   ## Examples
 
   Use the `on_mount` lifecycle macro in LiveViews to mount or authenticate
@@ -238,6 +242,16 @@ defmodule AresWeb.UserAuth do
 
   def on_mount(:require_attendee, params, session, socket),
     do: require_type(:attendee, params, session, socket)
+
+  def on_mount(:require_paid, _params, _session, socket) do
+    user = socket.assigns.current_scope.user
+
+    if Teams.paid_attendee?(user) do
+      {:cont, socket}
+    else
+      {:halt, Phoenix.LiveView.redirect(socket, to: ~p"/app/no-access")}
+    end
+  end
 
   def on_mount(:require_sudo_mode, _params, session, socket) do
     socket = mount_current_scope(socket, session)

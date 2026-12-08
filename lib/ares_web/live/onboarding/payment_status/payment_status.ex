@@ -22,12 +22,6 @@ defmodule AresWeb.OnboardingLive.PaymentStatus do
     {:noreply, on_status(socket, payment)}
   end
 
-  defp on_status(socket, %{status: :completed}) do
-    socket
-    |> put_flash(:info, "Payment confirmed. See you at the event!")
-    |> push_navigate(to: ~p"/app")
-  end
-
   defp on_status(socket, %{status: :canceled}) do
     socket
     |> put_flash(:error, "The payment was canceled. You can try again from your team page.")

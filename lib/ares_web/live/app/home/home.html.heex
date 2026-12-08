@@ -1,40 +1,75 @@
-<.page title={"Hi, #{user_first_name(@user.name)}!"}>
-  <:subtitle>Welcome to the BugsByte app</:subtitle>
+<div class="bg-background text-foreground text-sm">
+  <header class="border-b border-line pb-8">
+    <div class="text-secondary tracking-[0.12em] uppercase text-xs">Home</div>
+    <h1 class="mt-2 font-jersey10 text-[56px] leading-[1.1] uppercase max-lg:text-[40px]">
+      Hi, {@user.name}
+    </h1>
+    <p class="mt-2 text-muted">Welcome to the BugsByte app.</p>
+  </header>
 
-  <div class="font-inter p-6 pixel-corners bg-surface flex flex-col sm:flex-row sm:items-center gap-4">
-    <%= cond do %>
-      <% is_nil(@team) -> %>
-        <.icon name="hero-users" class="size-10 shrink-0 text-secondary" />
-        <p class="text-lg">
-          You're not in a team yet. Create or join one to take part in the event.
-        </p>
-        <.button
-          variant="primary"
-          navigate={~p"/onboarding/team"}
-          text="Find a team"
-          icon="hero-arrow-right"
-          icon_position="right"
-          class="sm:ml-auto shrink-0"
-        />
-      <% @team.payment_status != :paid -> %>
-        <.icon name="hero-banknotes" class="size-10 shrink-0 text-secondary" />
-        <p class="text-lg">
-          <b>{@team.name}</b> still needs to pay to secure its spot.
-        </p>
-        <.button
-          variant="primary"
-          navigate={~p"/app/team"}
-          text="Go to your team"
-          icon="hero-arrow-right"
-          icon_position="right"
-          class="sm:ml-auto shrink-0"
-        />
-      <% true -> %>
-        <.icon name="hero-check-circle" class="size-10 shrink-0 text-secondary" />
-        <p class="text-lg">
-          <b>{@team.name}</b> is registered. See you at the event!
-        </p>
-        <span class="sm:ml-auto"><.payment_badge status={@team.payment_status} /></span>
-    <% end %>
-  </div>
-</.page>
+  <section class="grid grid-cols-3 max-md:grid-cols-1 gap-4 mt-8">
+    <div class="border border-line bg-surface p-6 flex flex-col gap-3.5">
+      <h2 class="font-jersey10 text-xl tracking-[0.08em] text-secondary uppercase border-b border-line pb-3.5">
+        Check-in
+      </h2>
+      <div class="flex items-center gap-3 min-h-11 border-b border-dashed border-line">
+        <span class={[
+          "size-2.5 rounded-full border-2 border-secondary shrink-0",
+          @user.checked_in_at && "bg-secondary"
+        ]}>
+        </span>
+        {if @user.checked_in_at, do: "Checked in", else: "Not checked in"}
+      </div>
+      <p class="text-muted">
+        {if @user.checked_in_at,
+          do: "Checked in at #{Calendar.strftime(@user.checked_in_at, "%H:%M")}.",
+          else: "Check-in opens on the day of the event."}
+      </p>
+    </div>
+
+    <div class="border border-line bg-surface p-6 flex flex-col gap-3.5">
+      <h2 class="font-jersey10 text-xl tracking-[0.08em] text-secondary uppercase border-b border-line pb-3.5">
+        Up next
+      </h2>
+      <p :if={@next == []} class="text-muted">The schedule will be announced soon.</p>
+      <div
+        :for={{activity, index} <- Enum.with_index(@next)}
+        class="flex items-center gap-3 min-h-11 border-b border-dashed border-line last:border-b-0"
+      >
+        <span class={[
+          "size-2.5 rounded-full border-2 border-secondary shrink-0",
+          index == 0 && "bg-secondary"
+        ]}>
+        </span>
+        <span class="text-secondary shrink-0 font-google-sans-code">
+          {Calendar.strftime(activity.time, "%H:%M")}
+        </span>
+        {activity.title}
+      </div>
+      <.button
+        variant="light"
+        navigate={~p"/app/schedule"}
+        text="See schedule"
+        class="mt-auto self-start"
+      />
+    </div>
+
+    <div class="border border-line bg-surface p-6 flex flex-col gap-3.5">
+      <h2 class="font-jersey10 text-xl tracking-[0.08em] text-secondary uppercase border-b border-line pb-3.5">
+        Your project
+      </h2>
+      <span class="inline-block self-start border border-line px-2.5 py-0.5 text-xs uppercase text-muted">
+        Not submitted
+      </span>
+      <p class="text-muted">
+        Submit your team's project before the deadline: [DATE AND TIME].
+      </p>
+      <.button
+        variant="primary"
+        text="Submit project"
+        class="mt-auto self-start w-full"
+        disabled
+      />
+    </div>
+  </section>
+</div>

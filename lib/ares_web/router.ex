@@ -66,6 +66,8 @@ defmodule AresWeb.Router do
         # Attendee app: own layout and sidebar, like the backoffice.
         scope "/app", AppLive do
           live "/", Home, :index
+          live "/no-access", NoAccess, :index
+          live "/schedule", Schedule, :index
           live "/profile", Profile, :index
           live "/team", Team, :index
         end

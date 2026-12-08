@@ -234,4 +234,22 @@ defmodule Ares.Teams do
   def mark_team_as_paid(team_id) do
     update_team(get_team!(team_id), %{payment_status: :paid})
   end
+
+  @doc """
+  Returns true if `user` is an attendee whose team has a confirmed payment.
+
+  ## Examples
+
+      iex> paid_attendee?(%User{type: :attendee, team_id: team_id})
+      true
+
+      iex> paid_attendee?(%User{type: :attendee, team_id: nil})
+      false
+
+  """
+  def paid_attendee?(%{type: :attendee, team_id: team_id}) when not is_nil(team_id) do
+    Repo.exists?(from t in Team, where: t.id == ^team_id and t.payment_status == :paid)
+  end
+
+  def paid_attendee?(_user), do: false
 end
