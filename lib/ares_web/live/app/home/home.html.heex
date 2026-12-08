@@ -1,39 +1,39 @@
-<div class="bg-[#050505] text-[#F7F7F2] text-sm">
-  <header class="border-b border-[#262626] pb-8">
-    <div class="text-[#F4B63F] tracking-[0.12em] uppercase text-xs">Home</div>
+<div class="bg-background text-foreground text-sm">
+  <header class="border-b border-line pb-8">
+    <div class="text-secondary tracking-[0.12em] uppercase text-xs">Home</div>
     <h1 class="mt-2 font-jersey10 text-[56px] leading-[1.1] uppercase max-lg:text-[40px]">
       Hi, {@user.name}
     </h1>
-    <p class="mt-2 text-[#A3A39B]">Welcome to the BugsByte app.</p>
+    <p class="mt-2 text-muted">Welcome to the BugsByte app.</p>
   </header>
 
   <section class="grid grid-cols-3 max-md:grid-cols-1 gap-4 mt-8">
-    <div class="border border-[#262626] bg-[#0D0D0D] p-6 flex flex-col gap-3.5">
-      <h2 class="font-jersey10 text-xl tracking-[0.08em] text-[#F4B63F] uppercase border-b border-[#262626] pb-3.5">
+    <div class="border border-line bg-surface p-6 flex flex-col gap-3.5">
+      <h2 class="font-jersey10 text-xl tracking-[0.08em] text-secondary uppercase border-b border-line pb-3.5">
         Check-in
       </h2>
-      <div class="flex items-center gap-3 min-h-11 border-b border-dashed border-[#262626]">
-        <span class="size-2.5 rounded-full border-2 border-[#F4B63F] shrink-0"></span>
+      <div class="flex items-center gap-3 min-h-11 border-b border-dashed border-line">
+        <span class="size-2.5 rounded-full border-2 border-secondary shrink-0"></span>
         Not checked in
       </div>
-      <p class="text-[#A3A39B]">Check-in opens on the day of the event.</p>
+      <p class="text-muted">Check-in opens on the day of the event.</p>
     </div>
 
-    <div class="border border-[#262626] bg-[#0D0D0D] p-6 flex flex-col gap-3.5">
-      <h2 class="font-jersey10 text-xl tracking-[0.08em] text-[#F4B63F] uppercase border-b border-[#262626] pb-3.5">
+    <div class="border border-line bg-surface p-6 flex flex-col gap-3.5">
+      <h2 class="font-jersey10 text-xl tracking-[0.08em] text-secondary uppercase border-b border-line pb-3.5">
         Up next
       </h2>
-      <p :if={@next == []} class="text-[#A3A39B]">The schedule will be announced soon.</p>
+      <p :if={@next == []} class="text-muted">The schedule will be announced soon.</p>
       <div
         :for={{activity, index} <- Enum.with_index(@next)}
-        class="flex items-center gap-3 min-h-11 border-b border-dashed border-[#262626] last:border-b-0"
+        class="flex items-center gap-3 min-h-11 border-b border-dashed border-line last:border-b-0"
       >
         <span class={[
-          "size-2.5 rounded-full border-2 border-[#F4B63F] shrink-0",
-          index == 0 && "bg-[#F4B63F]"
+          "size-2.5 rounded-full border-2 border-secondary shrink-0",
+          index == 0 && "bg-secondary"
         ]}>
         </span>
-        <span class="text-[#F4B63F] shrink-0 font-google-sans-code">
+        <span class="text-secondary shrink-0 font-google-sans-code">
           {Calendar.strftime(activity.time, "%H:%M")}
         </span>
         {activity.title}
@@ -46,14 +46,14 @@
       />
     </div>
 
-    <div class="border border-[#262626] bg-[#0D0D0D] p-6 flex flex-col gap-3.5">
-      <h2 class="font-jersey10 text-xl tracking-[0.08em] text-[#F4B63F] uppercase border-b border-[#262626] pb-3.5">
+    <div class="border border-line bg-surface p-6 flex flex-col gap-3.5">
+      <h2 class="font-jersey10 text-xl tracking-[0.08em] text-secondary uppercase border-b border-line pb-3.5">
         Your project
       </h2>
-      <span class="inline-block self-start border border-[#5A5A54] px-2.5 py-0.5 text-xs uppercase text-[#A3A39B]">
+      <span class="inline-block self-start border border-line px-2.5 py-0.5 text-xs uppercase text-muted">
         Not submitted
       </span>
-      <p class="text-[#A3A39B]">
+      <p class="text-muted">
         Submit your team's project before the deadline: [DATE AND TIME].
       </p>
       <.button

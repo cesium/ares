@@ -1,19 +1,54 @@
-<.page title={@team.name}>
-  <:subtitle :if={@team.description not in [nil, ""]}>{@team.description}</:subtitle>
+<div class="bg-background text-foreground text-sm">
+  <header class="border-b border-line pb-8">
+    <div class="text-secondary tracking-[0.12em] uppercase text-xs">Team</div>
+    <h1 class="mt-2 font-jersey10 text-[56px] leading-[1.1] uppercase max-lg:text-[40px]">
+      {@team.name}
+    </h1>
+    <p :if={@team.description not in [nil, ""]} class="mt-2 text-muted">
+      {@team.description}
+    </p>
+  </header>
 
-  <div class="font-inter">
-    <dl class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-      <div>
-        <dt class="text-sm text-muted mb-1">Experience Level</dt>
-        <dd class="font-bold text-foreground capitalize text-lg">{@team.experience_level}</dd>
-      </div>
-      <div>
-        <dt class="text-sm text-muted mb-1">Members</dt>
-        <dd class="font-bold text-foreground text-lg">{length(@team.members)}/5</dd>
-      </div>
-    </dl>
+  <section class="grid grid-cols-3 max-md:grid-cols-1 gap-4 mt-8">
+    <div
+      :for={
+        {value, label} <- [
+          {"#{length(@team.members)}/5", "Members"},
+          {String.capitalize(@team.experience_level), "Experience level"},
+          {"Paid", "Registration"}
+        ]
+      }
+      class="border border-line bg-surface p-6 flex items-center gap-4"
+    >
+      <span class="font-jersey10 text-[32px] leading-none text-secondary">{value}</span>
+      <span class="text-xs uppercase tracking-[0.1em] text-muted">{label}</span>
+    </div>
+  </section>
 
-    <h2 class="text-2xl mb-4 font-jersey10 uppercase">Team Members</h2>
-    <.team_members team={@team} current_user_id={@user.id} />
-  </div>
-</.page>
+  <section class="border border-line bg-surface p-6 flex flex-col gap-3.5 mt-4">
+    <h2 class="font-jersey10 text-xl tracking-[0.08em] text-secondary uppercase border-b border-line pb-3.5">
+      Members
+    </h2>
+    <div
+      :for={member <- @team.members}
+      class="flex items-center gap-3 min-h-14 border-b border-dashed border-line last:border-b-0"
+    >
+      <span class="grid size-9 shrink-0 place-items-center rounded-full bg-secondary font-bold text-secondary-content">
+        {initials(member.name)}
+      </span>
+      <span class="min-w-0">
+        {first_last_name(member.name)}
+        <span :if={@team.leader_id == member.id} class="sr-only">(leader)</span>
+        <span class="ml-2 text-xs text-muted">{member.email}</span>
+        <.icon
+          :if={@team.leader_id == member.id}
+          name="hero-flag"
+          class="size-5 ml-2 shrink-0 text-secondary"
+        />
+      </span>
+      <span :if={member.id == @user.id} class="ml-auto text-xs uppercase text-secondary">
+        You
+      </span>
+    </div>
+  </section>
+</div>

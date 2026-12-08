@@ -42,12 +42,14 @@ defmodule AresWeb.AppLive.TeamTest do
       assert {:error, {:redirect, %{to: "/app/no-access"}}} = live(conn, ~p"/app/team")
     end
 
-    test "a paid team sees no payment banner or code", %{conn: conn, user: user} do
+    test "a paid team sees its members and no code", %{conn: conn, user: user} do
       team = join_team(user, %{leader_id: user.id, payment_status: :paid})
       add_member(team)
 
       {:ok, _view, html} = live(conn, ~p"/app/team")
-      refute html =~ "bg-secondary/10"
+      assert html =~ "Paid"
+      assert html =~ "hero-flag"
+      assert html =~ "2/5"
       refute html =~ Teams.get_team!(team.id).code
     end
   end
