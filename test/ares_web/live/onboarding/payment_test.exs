@@ -4,6 +4,8 @@ defmodule AresWeb.OnboardingLive.PaymentTest do
   import Phoenix.LiveViewTest
   import Ares.BillingFixtures
 
+  alias Ares.Billing
+
   setup :register_and_log_in_user
 
   test "user without a team is sent to the team page", %{conn: conn} do
@@ -17,12 +19,13 @@ defmodule AresWeb.OnboardingLive.PaymentTest do
              live(conn, ~p"/onboarding/payment/#{payment.order_id}")
   end
 
-  test "completed payment sends the team to the app home", %{conn: conn, user: user} do
+  test "a completed payment shows the way to the app", %{conn: conn, user: user} do
     payment = payment_fixture(%{status: "completed"})
     Ares.Accounts.update_user_team(user, %{team_id: payment.team_id})
 
-    assert {:error, {:live_redirect, %{to: "/app"}}} =
-             live(conn, ~p"/onboarding/payment/#{payment.order_id}")
+    {:ok, view, _html} = live(conn, ~p"/onboarding/payment/#{payment.order_id}")
+
+    assert element(view, "a[href='/app']", "Go to the event app") |> has_element?()
   end
 
   test "the app redirects teamless attendees to the no-access page", %{conn: conn} do
@@ -95,6 +98,20 @@ defmodule AresWeb.OnboardingLive.PaymentTest do
     send(view.pid, {:payment_order_updated, %{payment | status: :canceled}})
 
     assert_redirect(view, "/app/team")
+  end
+
+  test "a pending payment shows the confirmation once it completes", %{conn: conn, user: user} do
+    payment = payment_fixture(%{order_id: "COMPLETES1"})
+    {:ok, _} = Ares.Accounts.update_user_team(user, %{team_id: payment.team_id})
+
+    {:ok, view, _html} = live(conn, ~p"/onboarding/payment/COMPLETES1")
+
+    refute view |> element("a", "Go to the event app") |> has_element?()
+
+    {:ok, completed} = Billing.mark_payment_completed("COMPLETES1")
+    send(view.pid, {:payment_order_updated, completed})
+
+    assert view |> element("a", "Go to the event app") |> has_element?()
   end
 
   describe "checkout" do
