@@ -61,6 +61,11 @@ defmodule AresWeb.Router do
         pipe_through :require_authenticated_user
 
         live "/app/profile", AppLive.Profile, :index
+        live "/app/profile", AppLive.Profile, :index
+        live "/app", AppLive.Team, :index
+        live "/app/equipa", AppLive.Team, :index
+        live "/app/ferramentas", AppLive.Tools, :index
+
         live "/app/team-formation", AppLive.TeamFormation, :index
         live "/app/team-formation/join", AppLive.TeamFormation, :join
         live "/app/team-formation/code", AppLive.TeamFormation, :code
