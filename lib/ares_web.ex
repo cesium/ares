@@ -115,6 +115,7 @@ defmodule AresWeb do
       import Phoenix.HTML
       # Core UI components
       import AresWeb.CoreComponents
+      import AresWeb.Components.BottomNav
       # Utils
       import AresWeb.Helpers
 
