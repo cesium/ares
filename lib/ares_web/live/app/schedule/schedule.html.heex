@@ -1,8 +1,8 @@
 <div class="bg-background text-foreground text-sm">
   <header class="border-b border-line pb-8">
     <div>
-      <div class="text-secondary tracking-[0.12em] uppercase text-xs">Schedule</div>
-      <h1 class="mt-2 font-jersey10 text-[56px] leading-[1.1] uppercase max-lg:text-[40px]">
+      <div class="text-secondary tracking-widest uppercase text-xs">Schedule</div>
+      <h1 class="mt-2 font-jersey10 text-5xl leading-none uppercase max-lg:text-4xl">
         Schedule
       </h1>
       <p class="mt-2 text-muted">Everything happening at BugsByte, day by day.</p>
@@ -16,7 +16,7 @@
       :for={day <- @days}
       class="border border-line bg-surface p-6 flex flex-col gap-3.5"
     >
-      <h3 class="font-jersey10 text-xl tracking-[0.08em] text-secondary uppercase border-b border-line pb-3.5">
+      <h3 class="font-jersey10 text-xl tracking-widest text-secondary uppercase border-b border-line pb-3.5">
         {Calendar.strftime(day, "%a %d %b")}
       </h3>
       <div

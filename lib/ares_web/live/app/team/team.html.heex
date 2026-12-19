@@ -1,7 +1,7 @@
 <div class="bg-background text-foreground text-sm">
   <header class="border-b border-line pb-8">
-    <div class="text-secondary tracking-[0.12em] uppercase text-xs">Team</div>
-    <h1 class="mt-2 font-jersey10 text-[56px] leading-[1.1] uppercase max-lg:text-[40px]">
+    <div class="text-secondary tracking-widest uppercase text-xs">Team</div>
+    <h1 class="mt-2 font-jersey10 text-5xl leading-none uppercase max-lg:text-4xl">
       {@team.name}
     </h1>
     <p :if={@team.description not in [nil, ""]} class="mt-2 text-muted">
@@ -20,13 +20,13 @@
       }
       class="border border-line bg-surface p-6 flex items-center gap-4"
     >
-      <span class="font-jersey10 text-[32px] leading-none text-secondary">{value}</span>
-      <span class="text-xs uppercase tracking-[0.1em] text-muted">{label}</span>
+      <span class="font-jersey10 text-3xl leading-none text-secondary">{value}</span>
+      <span class="text-xs uppercase tracking-widest text-muted">{label}</span>
     </div>
   </section>
 
   <section class="border border-line bg-surface p-6 flex flex-col gap-3.5 mt-4">
-    <h2 class="font-jersey10 text-xl tracking-[0.08em] text-secondary uppercase border-b border-line pb-3.5">
+    <h2 class="font-jersey10 text-xl tracking-widest text-secondary uppercase border-b border-line pb-3.5">
       Members
     </h2>
     <div
