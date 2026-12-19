@@ -9,6 +9,8 @@ import Config
 
 config :ares, Ares.Billing, ticket_price: 5
 
+config :elixir, :time_zone_database, Tzdata.TimeZoneDatabase
+
 config :ares, :scopes,
   user: [
     default: true,

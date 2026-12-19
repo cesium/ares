@@ -6,6 +6,14 @@ defmodule Ares.Event do
 
   alias Ares.Constants
 
+  @timezone "Europe/Lisbon"
+
+  @doc """
+  Converts a UTC DateTime to event local time (Portugal).
+  """
+  def to_local(%DateTime{} = dt), do: DateTime.shift_zone!(dt, @timezone)
+  def to_local(nil), do: nil
+
   @doc """
   Returns whether the attendees limit was reached.
 

@@ -2,7 +2,7 @@
   <header class="border-b border-line pb-8">
     <div class="text-secondary tracking-widest uppercase text-xs">Home</div>
     <h1 class="mt-2 font-jersey10 text-5xl leading-none uppercase max-lg:text-4xl">
-      Hi, {@user.name}
+      Hi, {@current_scope.user.name}
     </h1>
     <p class="mt-2 text-muted">Welcome to the BugsByte app.</p>
   </header>
@@ -23,7 +23,7 @@
       <p class="text-muted">
         {if @current_scope.user.checked_in_at,
           do:
-            "Checked in at #{Calendar.strftime(Event.to_local(@current_scope.user.checked_in_at), "%H:%M")}.",
+            "Checked in at #{Calendar.strftime(Ares.Event.to_local(@current_scope.user.checked_in_at), "%H:%M")}.",
           else: "Check-in opens on the day of the event."}
       </p>
     </div>
