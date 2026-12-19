@@ -15,6 +15,16 @@ defmodule Ares.Event do
   def to_local(nil), do: nil
 
   @doc """
+  Returns the current time in the event's local timezone (Portugal).
+
+  ## Examples
+
+      iex> local_now()
+      #DateTime<2026-11-19 14:30:00+00:00 WET Europe/Lisbon>
+  """
+  def local_now, do: to_local(DateTime.utc_now())
+
+  @doc """
   Returns whether the attendees limit was reached.
 
   ## Examples

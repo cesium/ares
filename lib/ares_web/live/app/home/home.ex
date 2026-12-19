@@ -3,23 +3,13 @@ defmodule AresWeb.AppLive.Home do
 
   on_mount {AresWeb.UserAuth, :require_paid}
 
-  alias Ares.Schedule
+  alias Ares.{Event, Schedule}
 
   @impl true
-  def mount(_params, _session, %{assigns: %{current_scope: %{user: user}}} = socket) do
+  def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:user, user)
-     |> assign(:next, next_activities())
+     |> assign(:next, Schedule.list_upcoming_activities(3, Event.local_now()))
      |> assign(:current_page, :home)}
-  end
-
-  defp next_activities do
-    now = NaiveDateTime.utc_now()
-
-    Schedule.list_days()
-    |> Enum.flat_map(&Schedule.list_daily_activities(&1))
-    |> Enum.filter(&(NaiveDateTime.compare(NaiveDateTime.new!(&1.date, &1.time), now) != :lt))
-    |> Enum.take(3)
   end
 end
