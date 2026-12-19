@@ -15,14 +15,15 @@
       <div class="flex items-center gap-3 min-h-11 border-b border-dashed border-line">
         <span class={[
           "size-2.5 rounded-full border-2 border-secondary shrink-0",
-          @user.checked_in_at && "bg-secondary"
+          @current_scope.user.checked_in_at && "bg-secondary"
         ]}>
         </span>
-        {if @user.checked_in_at, do: "Checked in", else: "Not checked in"}
+        {if @current_scope.user.checked_in_at, do: "Checked in", else: "Not checked in"}
       </div>
       <p class="text-muted">
-        {if @user.checked_in_at,
-          do: "Checked in at #{Calendar.strftime(@user.checked_in_at, "%H:%M")}.",
+        {if @current_scope.user.checked_in_at,
+          do:
+            "Checked in at #{Calendar.strftime(Event.to_local(@current_scope.user.checked_in_at), "%H:%M")}.",
           else: "Check-in opens on the day of the event."}
       </p>
     </div>
