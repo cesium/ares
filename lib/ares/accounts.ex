@@ -360,8 +360,7 @@ defmodule Ares.Accounts do
   ## Session
 
   @doc """
-  Generates a s      iex> list_attendees()
-      [%User{}, ...]ession token.
+  Generates a session token.
   """
   def generate_user_session_token(user) do
     {token, user_token} = UserToken.build_session_token(user)
