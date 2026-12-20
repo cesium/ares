@@ -1,24 +1,47 @@
+# Dev environment: Postgres + Elixir/Phoenix, nothing to install besides Docker.
+# Run:  docker compose up
+# Open: http://localhost:4000
 services:
   db:
-    image: postgres:14.1
-    container_name: ares_db
+    image: postgres:14
     environment:
-      POSTGRES_USER: ${DB_USERNAME:-postgres}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
-      POSTGRES_HOST: ${DB_HOST:-localhost}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "4000:4000"   # the app shares this container's network, so the port is published here
     volumes:
-      - /var/lib/postgresql/data
-  web:
-    container_name: ares_web
-    environment:
-      MIX_ENV: ${MIX_ENV:-dev}
-    build:
-      context: .
-      dockerfile: Dockerfile.dev
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      retries: 20
+
+  app:
+    image: hexpm/elixir:1.15.7-erlang-26.2.1-debian-trixie-20260202-slim
+    network_mode: "service:db"   # so config/dev.exs "localhost" reaches Postgres
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    working_dir: /app
+    environment:
+      MIX_ENV: dev
     volumes:
       - ./:/app
-      - /app/_build
-      - /app/deps
-      - /app/priv/uploads
+      - deps:/app/deps
+      - build:/app/_build
+      - node_modules:/app/assets/node_modules
+    # First run: full "mix setup" (database + seeds + assets), then a marker is written.
+    # Next runs: only update deps/JS packages and migrate (so seeds are not re-run).
+    command: >
+      sh -c "apt-get update &&
+             apt-get install -y --no-install-recommends git build-essential ca-certificates inotify-tools nodejs npm &&
+             mix local.hex --force && mix local.rebar --force &&
+             npm --prefix assets install &&
+             if [ -f _build/.setup_done ]; then mix deps.get && mix ecto.migrate; else mix setup && touch _build/.setup_done; fi &&
+             mix phx.server"
+
+volumes:
+  pgdata:
+  deps:
+  build:
+  node_modules:

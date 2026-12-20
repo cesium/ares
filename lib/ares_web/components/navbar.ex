@@ -154,7 +154,7 @@ defmodule AresWeb.Components.Navbar do
       >
         <header class="flex items-center gap-3 pb-6">
           <.link navigate="/" class="flex items-center">
-            <img src="/images/brand/ieee-logo.png" alt="IEEE UMinho SB" class="w-10 h-10" />
+            <img src="/images/brand/ieee-logo.png" alt="IEEE UMinho SB" class="h-10 w-auto object-contain" />
           </.link>
           <div class="flex flex-col leading-none">
             <span class="uppercase font-jersey10 text-xs text-foreground">IEEE UMinho</span>

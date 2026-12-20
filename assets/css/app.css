@@ -26,17 +26,17 @@
   default: "light";
   color-scheme: "light";
   prefersdark: false;
-  --color-base-100: #F7F7FC;
-  --color-base-200: #F0EFF8;
-  --color-base-300: #E4E2F0;
-  --color-base-content: #201C3C;
-  --color-primary: #4937A5;
+  --color-base-100: #F3F0FB;
+  --color-base-200: #E9E4F6;
+  --color-base-300: #DCD6EE;
+  --color-base-content: #000950;
+  --color-primary: #29198C;
   --color-primary-content: oklch(98% 0.003 247.858);
-  --color-secondary: #211A65;
+  --color-secondary: #000950;
   --color-secondary-content: oklch(98% 0.003 247.858);
-  --color-accent: #4E62D7;
+  --color-accent: #17409A;
   --color-accent-content: oklch(98% 0.003 247.858);
-  --color-neutral: #211A65;
+  --color-neutral: #000950;
   --color-neutral-content: oklch(98% 0.003 247.858);
   --color-info: oklch(74% 0.16 232.661);
   --color-info-content: oklch(29% 0.066 243.157);
@@ -84,9 +84,37 @@
 }
 
 @font-face {
+  font-family: "PT Serif";
+  src: url("/fonts/PTSerif-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PT Serif";
+  src: url("/fonts/PTSerif-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "PT Serif";
+  src: url("/fonts/PTSerif-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "PT Serif";
+  src: url("/fonts/PTSerif-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
   font-family: "Inter";
   src: url("/fonts/Inter.ttf") format("truetype");
-  font-weight: normal;
+  font-weight: 100 900;
   font-style: normal;
 }
 
@@ -98,24 +126,24 @@
 }
 
 @theme {
-  --color-primary: #4937A5;
+  --color-primary: #29198C;
 
   /* Neutrals, tinted towards the primary hue. Use these instead of
      black/white/gray shades so every surface stays consistent. */
-  --color-background: #F7F7FC;
-  --color-foreground: #201C3C;
+  --color-background: #F3F0FB;
+  --color-foreground: #000950;
   --color-surface: #FFFFFF;
-  --color-surface-hover: #F0EFF8;
-  --color-line: #E4E2F0;
+  --color-surface-hover: #E9E4F6;
+  --color-line: #DCD6EE;
   --color-muted: #5E5A7A;
   --color-subtle: #8A87A3;
   --color-overlay: oklch(100% 0 0 / 0.85);
   --color-glass: oklch(100% 0 0 / 0.85);
   --color-field: oklch(100% 0 0);
-  --color-field-content: #201C3C;
+  --color-field-content: #000950;
 
-  --font-resegrg: "Resegrg", sans-serif;
-  --font-jersey10: "Jersey 10", monospace;
+  --font-resegrg: "PT Serif", Georgia, "Times New Roman", serif;
+  --font-jersey10: "PT Serif", Georgia, "Times New Roman", serif;
   --font-inter: "Inter", sans-serif;
   --font-google-sans-code: "Google Sans Code", sans-serif;
 }

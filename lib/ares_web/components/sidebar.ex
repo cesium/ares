@@ -18,7 +18,7 @@ defmodule AresWeb.Components.Sidebar do
       class="sm:fixed min-h-24 sm:w-48 flex sm:flex-col sm:h-full items-center gap-2 text-foreground font-inter backdrop-blur bg-glass border-r border-line"
     >
       <.link class="flex items-center gap-2 sm:gap-4 hover:text-primary p-4" navigate="/">
-        <img src="/images/brand/oe-logo.png" alt="Olimpíadas da Engenharia" class="object-fill min-w-32" />
+        <img src="/images/brand/oe-logo.png" alt="Olimpíadas da Engenharia" class="object-contain min-w-32" />
       </.link>
       <div class="w-full flex">
         <div class="w-full flex gap-4 sm:gap-6 justify-end px-4 sm:px-0">
@@ -88,7 +88,7 @@ defmodule AresWeb.Components.Sidebar do
       >
         <header class="flex items-center justify-between px-4">
           <.link navigate="/" class="flex items-center py-2">
-            <img src="/images/brand/ieee-logo.png" alt="IEEE UMinho SB" class="w-12 h-12" />
+            <img src="/images/brand/ieee-logo.png" alt="IEEE UMinho SB" class="h-12 w-auto object-contain" />
           </.link>
           <button
             id="close-nav-button"
