@@ -12,11 +12,18 @@ defmodule Ares.Repo.Seeds.Companies do
   end
 
   defp seed_companies do
-    for type <- [:sponsor, :sponsor, :sponsor, :partner, :partner] do
+    areas = ["Software", "Energia", "Telecomunicações", "Automação", "Consultoria"]
+
+    for {type, index} <-
+          Enum.with_index([:sponsor, :sponsor, :sponsor, :partner, :partner], 1) do
       attrs = %{
         name: Faker.Company.name(),
         url: Faker.Internet.url(),
-        type: type
+        type: type,
+        area: Enum.at(areas, index - 1),
+        location: "Stand A#{index}",
+        fair_time: "1#{index + 3}:00",
+        description: Faker.Lorem.paragraph(2)
       }
 
       case Companies.create_company(attrs) do

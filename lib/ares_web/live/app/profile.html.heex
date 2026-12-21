@@ -31,7 +31,7 @@
 
   <%= if @user.team do %>
     <div class="font-inter mb-8">
-      <h2 class="text-3xl font-jersey10 uppercase">Member of</h2>
+      <h2 class="text-3xl font-jersey10">Member of</h2>
 
       <div class="mb-6 pb-6 border-b border-line">
         <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
@@ -52,7 +52,7 @@
         </div>
 
         <div class="bg-surface rounded px-4 py-2 inline-block text-xl font-jersey10">
-          <span class="text-muted uppercase">Team Code: </span>
+          <span class="text-muted">Team Code: </span>
           <span class="text-foreground">{@user.team.code}</span>
         </div>
       </div>
@@ -83,7 +83,7 @@
       </div>
 
       <div>
-        <h4 class="text-2xl mb-4 font-jersey10 uppercase">Team Members:</h4>
+        <h4 class="text-2xl mb-4 font-jersey10">Team Members:</h4>
 
         <div class="space-y-3">
           <%= for member <- @user.team.members do %>
@@ -99,7 +99,7 @@
                 </div>
 
                 <%= if member.id == @user.id do %>
-                  <span class="bg-primary text-background text-xl font-bold px-3 py-1 rounded font-jersey10 uppercase">
+                  <span class="bg-primary text-background text-xl font-bold px-3 py-1 rounded font-jersey10">
                     You!
                   </span>
                 <% end %>
@@ -131,7 +131,7 @@
   <% end %>
 
   <div class="font-inter mb-10">
-    <h2 class="text-3xl font-jersey10 uppercase mb-4">O Meu QR Code</h2>
+    <h2 class="text-3xl font-jersey10 mb-4">O Meu QR Code</h2>
 
     <p class="text-sm text-muted mb-4">
       Apresenta este QR Code na banca para descontar Olímpicos ou requisitar ferramentas.
@@ -140,7 +140,7 @@
   </div>
 
   <div class="font-inter">
-    <h2 class="text-3xl font-jersey10 uppercase">Upload your CV</h2>
+    <h2 class="text-3xl font-jersey10">Upload your CV</h2>
 
     <%= if @user.cv do %>
       <div class="flex items-center gap-4 mt-2">

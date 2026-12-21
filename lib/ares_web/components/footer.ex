@@ -11,13 +11,13 @@ defmodule AresWeb.Components.Footer do
     ~H"""
     <footer class="flex flex-col gap-6 bg-background page-px py-8">
       <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
-        <div class="flex flex-col">
-          <span class="uppercase font-jersey10 text-sm text-foreground">IEEE UMinho</span>
-          <span class="uppercase font-jersey10 tracking-wide leading-none text-2xl">Olimpíadas da Engenharia</span>
+        <div class="flex items-center gap-4">
+          <img src="/images/brand/ieee-logo.png" alt="IEEE UMinho Student Branch" class="h-12 w-auto object-contain" />
+          <span class="font-jersey10 leading-none text-2xl">IEEE UMinho SB</span>
         </div>
         <div class="flex items-center gap-4">
           <a
-            href="https://www.instagram.com/bugs.byte/"
+            href="https://www.instagram.com/olimpiadasengenharia_ieeeum/"
             target="_blank"
             rel="noopener noreferrer"
             class="hover:opacity-80 transition-opacity"

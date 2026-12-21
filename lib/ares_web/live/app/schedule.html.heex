@@ -1,0 +1,109 @@
+<div class="max-w-3xl mx-auto page-px pt-6 pb-24 font-inter">
+  <div class="mb-5">
+    <h1 class="text-4xl sm:text-5xl font-jersey10 text-foreground mb-2">Cronograma</h1>
+    <p class="text-sm text-muted">Acompanha tudo o que acontece nas OE.</p>
+  </div>
+
+  <div
+    :if={@highlight}
+    class="rounded-2xl bg-primary/5 border border-primary/15 p-4 mb-5 flex items-start justify-between gap-3"
+  >
+    <div class="min-w-0">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-sky-100 text-sky-700 px-2.5 py-0.5 text-xs font-semibold mb-3">
+        <span class="size-1.5 rounded-full bg-sky-500"></span>
+        {highlight_label(@highlight)}
+      </span>
+      <h2 class="text-lg font-semibold text-foreground">{elem(@highlight, 1).title}</h2>
+      <p class="text-sm text-muted mt-1">
+        {time_range(elem(@highlight, 1))}<span :if={elem(@highlight, 1).location}> · {elem(@highlight, 1).location}</span>
+      </p>
+    </div>
+    <.icon name="hero-sparkles" class="w-5 h-5 text-primary shrink-0" />
+  </div>
+
+  <div class="flex gap-2 overflow-x-auto pb-1 mb-5" role="tablist">
+    <button
+      :for={day <- @days}
+      type="button"
+      role="tab"
+      phx-click="select_day"
+      phx-value-date={Date.to_iso8601(day)}
+      aria-selected={to_string(@selected_day == day)}
+      class={[
+        "shrink-0 px-4 py-2 rounded-lg text-sm font-semibold border cursor-pointer transition-colors",
+        if(@selected_day == day,
+          do: "bg-primary text-primary-content border-primary",
+          else: "bg-surface text-foreground border-line hover:bg-surface-hover"
+        )
+      ]}
+    >
+      {day_label(day)}
+    </button>
+  </div>
+
+  <div
+    :if={@day_events == []}
+    class="bg-surface border border-line rounded-xl p-6 text-center text-sm text-muted"
+  >
+    Ainda não há atividades neste dia.
+  </div>
+
+  <ol>
+    <li :for={event <- @day_events} class="flex gap-3">
+      <span class="w-11 shrink-0 pt-4 text-xs font-semibold text-primary">
+        {format_time(event.starts_at)}
+      </span>
+
+      <div class="flex flex-col items-center">
+        <span class={[
+          "mt-5 size-2.5 rounded-full shrink-0",
+          if(highlighted?(@highlight, event),
+            do: "bg-sky-400 ring-4 ring-sky-100",
+            else: "bg-primary/40"
+          )
+        ]}>
+        </span>
+        <span class="w-px flex-1 bg-line"></span>
+      </div>
+
+      <div class={[
+        "flex-1 min-w-0 mb-3 rounded-xl border bg-surface p-4",
+        if(highlighted?(@highlight, event), do: "border-primary", else: "border-line")
+      ]}>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class={[
+            "rounded-md px-2 py-0.5 text-xs font-semibold",
+            category_class(event.category)
+          ]}>
+            {category_label(event.category)}
+          </span>
+          <span class="text-sm text-muted">{time_range(event)}</span>
+        </div>
+
+        <h2 class="font-semibold text-foreground">{event.title}</h2>
+
+        <p :if={where_label(event) != ""} class="flex items-center gap-1.5 text-sm text-muted mt-2">
+          <.icon name="hero-map-pin" class="w-4 h-4 shrink-0" />
+          <span>{where_label(event)}</span>
+        </p>
+        <p :if={event.description} class="text-sm text-muted mt-2">{event.description}</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="rounded-2xl bg-primary/5 border border-primary/15 p-4 mt-2">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h2 class="font-semibold text-foreground">Feira de empregos</h2>
+        <p class="text-sm text-muted mt-1">Conhece as empresas e ganha Olímpicos.</p>
+      </div>
+      <.icon name="hero-arrow-right" class="w-5 h-5 text-foreground shrink-0" />
+    </div>
+    <.link
+      navigate={~p"/app/empresas"}
+      class="inline-flex mt-3 px-3 py-2 rounded-lg bg-primary/10 text-primary text-sm font-semibold hover:bg-primary/15 transition-colors"
+    >
+      Explorar empresas
+    </.link>
+  </div>
+</div>

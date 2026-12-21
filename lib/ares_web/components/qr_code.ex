@@ -55,7 +55,7 @@ defmodule AresWeb.Components.QrCode do
         class="bg-surface border border-line rounded-xl p-4 space-y-4"
       >
         <div class="flex items-center justify-between gap-2">
-          <p class="font-jersey10 text-2xl uppercase text-foreground">{@label}</p>
+          <p class="font-jersey10 text-2xl text-foreground">{@label}</p>
         </div>
 
         <div

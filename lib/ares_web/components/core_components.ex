@@ -302,7 +302,7 @@ defmodule AresWeb.CoreComponents do
     ~H"""
     <div class="fieldset mb-2">
       <label>
-        <span :if={@label} class="label mb-2 uppercase tracking-wide font-jersey10">
+        <span :if={@label} class="label mb-2 tracking-wide font-jersey10">
           {@label}
         </span>
         <select
@@ -328,7 +328,7 @@ defmodule AresWeb.CoreComponents do
     ~H"""
     <div class="fieldset mb-2">
       <label>
-        <span :if={@label} class="label mb-2 uppercase tracking-wide font-jersey10">
+        <span :if={@label} class="label mb-2 tracking-wide font-jersey10">
           {@label}
         </span>
         <textarea
@@ -351,7 +351,7 @@ defmodule AresWeb.CoreComponents do
     ~H"""
     <div class="fieldset mb-2">
       <label>
-        <span :if={@label} class="label mb-2 uppercase tracking-wide font-jersey10">
+        <span :if={@label} class="label mb-2 tracking-wide font-jersey10">
           {@label}
         </span>
         <input

@@ -1,7 +1,7 @@
 defmodule AresWeb.LandingLive.Home do
   use AresWeb, :landing_view
 
-  alias Ares.Companies
+  alias Ares.{Companies, Schedule}
   import AresWeb.Components.{Companies, SquigglyEffect, LandingSection}
 
   @impl true
@@ -15,10 +15,23 @@ defmodule AresWeb.LandingLive.Home do
       |> assign(:sponsors, sponsors)
       |> assign(:partners, partners)
       |> assign(:supporters, [])
+      |> assign(:upcoming_events, upcoming_events())
+      |> assign(:preview_companies, Enum.take(companies, 4))
       |> assign(:user, nil)
 
     {:ok, socket}
   end
+
+  # The next three activities, for the schedule preview on the landing page.
+  defp upcoming_events do
+    now = DateTime.utc_now()
+
+    Schedule.list_events()
+    |> Enum.filter(&(DateTime.compare(&1.starts_at, now) == :gt))
+    |> Enum.take(3)
+  end
+
+  defp event_when(event), do: Calendar.strftime(event.starts_at, "%d %b · %H:%M")
 
   @doc """
   A small stack of overlapping, rotated photos. Hover/focus brings one to the front.

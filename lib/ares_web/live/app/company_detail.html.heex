@@ -1,0 +1,54 @@
+<div class="max-w-3xl mx-auto page-px pt-6 pb-24 font-inter">
+  <.link
+    navigate={~p"/app/empresas"}
+    class="inline-flex items-center gap-1 text-sm text-muted hover:text-foreground mb-6"
+  >
+    <.icon name="hero-arrow-left" class="w-4 h-4" />
+    <span>Empresas</span>
+  </.link>
+
+  <div class="flex items-center gap-5 mb-6">
+    <div class="shrink-0 size-24 rounded-2xl bg-secondary flex items-center justify-center overflow-hidden">
+      <img
+        :if={@company.logo}
+        src={Ares.Uploaders.Company.url({@company.logo, @company}, :original, signed: true)}
+        alt={@company.name}
+        class="max-h-16 max-w-16 object-contain"
+      />
+      <span :if={!@company.logo} class="text-4xl font-jersey10 text-secondary-content">
+        {String.first(@company.name)}
+      </span>
+    </div>
+
+    <div class="min-w-0">
+      <h1 class="text-3xl sm:text-4xl font-jersey10 text-foreground">{@company.name}</h1>
+      <p :if={@company.area} class="text-sm text-muted mt-1">{@company.area}</p>
+    </div>
+  </div>
+
+  <div class="space-y-4">
+    <div :if={@company.description} class="bg-surface border border-line rounded-xl p-4">
+      <h2 class="font-semibold text-foreground mb-2">Sobre a empresa</h2>
+      <p class="text-sm text-muted whitespace-pre-line">{@company.description}</p>
+    </div>
+
+    <div :if={@company.location} class="bg-surface border border-line rounded-xl p-4">
+      <h2 class="font-semibold text-foreground mb-2">Onde encontrar</h2>
+      <p class="flex items-center gap-2 text-sm text-muted">
+        <.icon name="hero-map-pin" class="w-4 h-4 text-primary shrink-0" />
+        <span>{@company.location}</span>
+      </p>
+    </div>
+
+    <a
+      :if={@company.url}
+      href={@company.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface border border-line text-sm font-semibold text-foreground hover:bg-surface-hover transition-colors"
+    >
+      <.icon name="hero-arrow-top-right-on-square" class="w-4 h-4 text-primary" />
+      <span>Visitar website</span>
+    </a>
+  </div>
+</div>

@@ -4,7 +4,7 @@
     <link
       rel="preload"
       as="image"
-      href=<%= "#{@phx_host}/images/email/oe-logo.png" %>
+      href=<%= "#{@phx_host}/images/email/ieee-logo.png" %>
     />
     <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
     <meta name="x-apple-disable-message-reformatting" />
@@ -41,17 +41,16 @@
         <tr style="width:100%">
           <td>
             <div
-              style="padding-top:1.25rem;padding-bottom:1.25rem;background-color:#000000;background-image:linear-gradient(#000000, #000000)"
+              style="padding-top:1.25rem;padding-bottom:1.25rem;background-color:#FDFDFF;border-bottom:4px solid #29198C"
             >
-              <div class="gmail-blend-difference">
+              <div>
                 <div
-                  class="gmail-blend-screen"
                   style="padding-left:2.5rem;padding-right:2.5rem"
                 >
                   <img
-                    alt="Olimpíadas da Engenharia Logo"
-                    src=<%= "#{@phx_host}/images/email/oe-logo.png" %>
-                    style="margin-left:auto;margin-right:auto;width:100%;display:block;outline:none;border:none;text-decoration:none;filter:invert(0%)"
+                    alt="IEEE UMinho Student Branch - Olimpíadas da Engenharia"
+                    src=<%= "#{@phx_host}/images/email/ieee-logo.png" %>
+                    style="margin-left:auto;margin-right:auto;width:100%;max-width:240px;display:block;outline:none;border:none;text-decoration:none;"
                   />
                 </div>
               </div>
