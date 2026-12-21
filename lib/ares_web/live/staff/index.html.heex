@@ -1,7 +1,7 @@
 <div class="max-w-3xl mx-auto page-px pt-8 pb-16 font-inter">
   <div class="mt-16 mb-8 flex flex-wrap items-center justify-between gap-4">
     <div>
-      <h1 class="text-5xl md:text-6xl font-jersey10 uppercase text-foreground">
+      <h1 class="text-5xl md:text-6xl font-jersey10 text-foreground">
         Painel da Organização
       </h1>
       <p class="text-muted text-sm sm:text-base">
@@ -28,7 +28,7 @@
         class="flex flex-col items-center justify-center text-center gap-3 p-8 rounded-2xl bg-primary text-background font-semibold shadow-lg cursor-pointer hover:opacity-90 transition-opacity min-h-[180px]"
       >
         <.icon name="hero-banknotes" class="w-12 h-12" />
-        <span class="text-2xl font-jersey10 uppercase">Descontar Olímpicos (Banca)</span>
+        <span class="text-2xl font-jersey10">Descontar Olímpicos (Banca)</span>
         <span class="text-sm opacity-90">Ler QR do aluno, indicar valor e material</span>
       </button>
 
@@ -39,7 +39,7 @@
         class="flex flex-col items-center justify-center text-center gap-3 p-8 rounded-2xl bg-surface border-2 border-primary text-foreground font-semibold shadow-lg cursor-pointer hover:bg-surface-hover transition-colors min-h-[180px]"
       >
         <.icon name="hero-wrench-screwdriver" class="w-12 h-12 text-primary" />
-        <span class="text-2xl font-jersey10 uppercase">Emprestar / Devolver Ferramenta</span>
+        <span class="text-2xl font-jersey10">Emprestar / Devolver Ferramenta</span>
         <span class="text-sm text-muted">Ler QR da ferramenta e QR do aluno</span>
       </button>
     </div>
@@ -58,7 +58,7 @@
         <div class="bg-surface border border-line rounded-xl p-6 space-y-6">
           <div class="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
             <div>
-              <p class="text-xs uppercase tracking-wider text-muted">Participante identificado</p>
+              <p class="text-xs tracking-wider text-muted">Participante identificado</p>
               <h2 class="text-2xl font-jersey10 text-foreground">{@scanned_user.name}</h2>
               <p class="text-sm text-muted">{@scanned_user.email}</p>
               <p class="text-sm font-semibold text-foreground mt-2">
@@ -135,7 +135,7 @@
       <%= if @tool_step == :scan_participant do %>
         <div class="bg-surface border border-line rounded-xl p-4 flex items-center justify-between">
           <div>
-            <p class="text-xs uppercase text-muted">Ferramenta selecionada</p>
+            <p class="text-xs text-muted">Ferramenta selecionada</p>
             <p class="font-bold text-foreground">{@scanned_tool_id}</p>
           </div>
           <button
@@ -157,15 +157,15 @@
 
       <%= if @tool_step == :ready do %>
         <div class="bg-surface border border-line rounded-xl p-6 space-y-5">
-          <h2 class="text-2xl font-jersey10 uppercase text-foreground">Confirmar Operação</h2>
+          <h2 class="text-2xl font-jersey10 text-foreground">Confirmar Operação</h2>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <div class="p-4 rounded-lg bg-background border border-line">
-              <p class="text-xs uppercase text-muted">Ferramenta</p>
+              <p class="text-xs text-muted">Ferramenta</p>
               <p class="font-bold text-foreground text-base mt-1">{@scanned_tool_id}</p>
             </div>
             <div class="p-4 rounded-lg bg-background border border-line">
-              <p class="text-xs uppercase text-muted">Aluno / Equipa</p>
+              <p class="text-xs text-muted">Aluno / Equipa</p>
               <p class="font-bold text-foreground text-base mt-1">{@scanned_user.name}</p>
               <p class="text-muted">
                 {if @scanned_team, do: @scanned_team.name, else: "Sem equipa"}

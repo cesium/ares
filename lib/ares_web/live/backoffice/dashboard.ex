@@ -27,15 +27,15 @@ defmodule AresWeb.BackofficeLive.Dashboard do
 
   defp payment_badge_class(:paid),
     do:
-      "inline-flex items-center rounded-full bg-emerald-500/15 px-3 py-1 text-xs uppercase tracking-widest text-emerald-300"
+      "inline-flex items-center rounded-full bg-emerald-500/15 px-3 py-1 text-xs text-emerald-300"
 
   defp payment_badge_class(:started),
     do:
-      "inline-flex items-center rounded-full bg-amber-500/15 px-3 py-1 text-xs uppercase tracking-widest text-amber-300"
+      "inline-flex items-center rounded-full bg-amber-500/15 px-3 py-1 text-xs text-amber-300"
 
   defp payment_badge_class(:none),
     do:
-      "inline-flex items-center rounded-full bg-red-500/15 px-3 py-1 text-xs uppercase tracking-widest text-red-300"
+      "inline-flex items-center rounded-full bg-red-500/15 px-3 py-1 text-xs text-red-300"
 
   defp leader_name(team) do
     team.members

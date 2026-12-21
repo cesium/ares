@@ -38,6 +38,16 @@ defmodule Ares.Companies do
   def get_company!(id), do: Repo.get!(Company, id)
 
   @doc """
+  Gets a single company, or `nil` if it does not exist (or the id is not a valid UUID).
+  """
+  def get_company(id) do
+    case Ecto.UUID.cast(id) do
+      {:ok, uuid} -> Repo.get(Company, uuid)
+      :error -> nil
+    end
+  end
+
+  @doc """
   Creates a company.
 
   ## Examples

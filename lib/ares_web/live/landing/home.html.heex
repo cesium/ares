@@ -1,17 +1,52 @@
-<div id="hero" class="h-svh overflow-hidden bg-background z-10 -mt-24">
+<div id="hero" class="hero-bg relative h-svh overflow-hidden z-10 -mt-24 text-white">
   <.squiggly_effect />
-  <div class="relative z-10 flex flex-col items-center justify-center h-full page-px">
-    <h1 class="font-jersey10 font-extrabold tracking-wide leading-none text-5xl sm:text-7xl md:text-8xl uppercase text-center">
+  <div class="hero-grid absolute inset-0 pointer-events-none"></div>
+
+  <svg
+    class="absolute -right-24 -bottom-24 w-[26rem] md:w-[40rem] opacity-50 pointer-events-none"
+    viewBox="0 0 200 200"
+    fill="none"
+    aria-hidden="true"
+  >
+    <circle cx="100" cy="100" r="92" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="1.5" />
+    <circle cx="100" cy="100" r="82" stroke="white" stroke-opacity="0.3" stroke-width="6" stroke-dasharray="1 5.6" />
+    <path d="M100 8 A92 92 0 0 1 192 100" stroke="#d8b4fe" stroke-width="3" stroke-linecap="round" />
+  </svg>
+
+  <div class="relative z-10 flex flex-col items-center justify-center h-full gap-6 page-px text-center">
+    <p class="font-inter text-sm sm:text-base tracking-widest text-cyan-200">IEEE UMinho SB presents</p>
+
+    <h1 class="font-jersey10 font-bold tracking-wide leading-none text-5xl sm:text-7xl md:text-8xl">
       {gettext("Olimpíadas da Engenharia")}
     </h1>
-    <p class="text-foreground uppercase text-xl sm:text-4xl md:text-2xl leading-tight">
-      2<span class="text-lg sm:text-xl md:text-2xl">nd</span> to 3<span class="text-lg sm:text-xl md:text-2xl">rd</span> February 2027
+
+    <p class="neon-text font-jersey10 text-3xl sm:text-4xl md:text-5xl">
+      2<span class="text-xl sm:text-2xl">nd</span> to 3<span class="text-xl sm:text-2xl">rd</span> February 2027
     </p>
+
+    <p class="font-inter text-base sm:text-lg text-white/80">
+      24 hours of competition · Real challenges · Job fair
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-3 font-inter">
+      <.link
+        navigate="/app/cronograma"
+        class="px-5 py-3 rounded-lg bg-white text-primary font-semibold hover:bg-white/90 transition-colors"
+      >
+        See the schedule
+      </.link>
+      <.link
+        navigate="/app/empresas"
+        class="px-5 py-3 rounded-lg border border-white/40 text-white font-semibold hover:bg-white/10 transition-colors"
+      >
+        Job fair
+      </.link>
+    </div>
   </div>
 </div>
 
 <.landing_section title="What is it?">
-  <p class="uppercase text-lg md:text-xl lg:text-2xl leading-relaxed">
+  <p class="text-lg md:text-xl lg:text-2xl leading-relaxed">
     The Olimpíadas da Engenharia are a <span class="text-primary">24-hour</span> competition organised by
     IEEE UMinho Student Branch for students of the School of Engineering of the University of Minho.
     Teams solve practical challenges using materials, tools and the support of mentors,
@@ -27,8 +62,68 @@
   </:media>
 </.landing_section>
 
+<.landing_section :if={@upcoming_events != []} title="Schedule">
+  <p class="text-lg md:text-xl leading-relaxed mb-6">
+    Here is what is coming up. Log in to see the full schedule.
+  </p>
+
+  <ol class="space-y-3 mb-6">
+    <li
+      :for={event <- @upcoming_events}
+      class="flex items-center gap-4 bg-surface border border-line rounded-xl p-4 font-inter"
+    >
+      <span class="shrink-0 w-32 text-sm font-semibold text-primary">{event_when(event)}</span>
+      <div class="min-w-0">
+        <p class="font-semibold text-foreground">{event.title}</p>
+        <p :if={event.location} class="text-sm text-muted">{event.location}</p>
+      </div>
+    </li>
+  </ol>
+
+  <.link
+    navigate="/app/cronograma"
+    class="inline-flex px-5 py-3 rounded-lg bg-primary text-primary-content font-inter font-semibold hover:bg-primary/90 transition-colors"
+  >
+    See the full schedule
+  </.link>
+</.landing_section>
+
+<.landing_section :if={@preview_companies != []} title="Job fair">
+  <p class="text-lg md:text-xl leading-relaxed mb-6">
+    Talk to the companies, earn Olímpicos and hand in your CV.
+  </p>
+
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6 font-inter">
+    <div
+      :for={company <- @preview_companies}
+      class="bg-surface border border-line rounded-xl p-4 flex flex-col items-center text-center gap-2"
+    >
+      <div class="size-14 rounded-xl bg-secondary flex items-center justify-center overflow-hidden">
+        <img
+          :if={company.logo}
+          src={Ares.Uploaders.Company.url({company.logo, company}, :original, signed: true)}
+          alt={company.name}
+          class="max-h-9 max-w-9 object-contain"
+        />
+        <span :if={!company.logo} class="text-xl font-jersey10 text-secondary-content">
+          {String.first(company.name)}
+        </span>
+      </div>
+      <p class="font-semibold text-foreground text-sm">{company.name}</p>
+      <p :if={company.area} class="text-xs text-muted">{company.area}</p>
+    </div>
+  </div>
+
+  <.link
+    navigate="/app/empresas"
+    class="inline-flex px-5 py-3 rounded-lg bg-primary text-primary-content font-inter font-semibold hover:bg-primary/90 transition-colors"
+  >
+    Explore the companies
+  </.link>
+</.landing_section>
+
 <.landing_section title="Where?">
-  <p class="uppercase text-lg md:text-xl lg:text-2xl leading-relaxed">
+  <p class="text-lg md:text-xl lg:text-2xl leading-relaxed">
     The Olimpíadas da Engenharia happen at the <a
       href="https://maps.google.com/?q=Complexo Desportivo da Universidade do Minho, Braga"
       target="_blank"
@@ -52,7 +147,7 @@
     THE PRIZE POOL WILL BE DISTRIBUTED AS FOLLOWS:
   </:intro>
 
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-12 sm:gap-16 mb-12 sm:mb-16 uppercase">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-12 sm:gap-16 mb-12 sm:mb-16">
     <div class="text-center">
       <p class="text-primary text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4">
         1st place
@@ -76,20 +171,20 @@
   </div>
 
   <div class="text-center mt-12 sm:mt-16 md:mt-20">
-    <h3 class="text-primary text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-8 sm:mb-10 md:mb-12 uppercase">
+    <h3 class="text-primary text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-8 sm:mb-10 md:mb-12">
       Theme prizes
     </h3>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 sm:gap-16 max-w-4xl mx-auto">
       <div class="text-center">
-        <p class="text-primary text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 uppercase">
+        <p class="text-primary text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">
           BYTE
         </p>
         <p class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl">250€</p>
       </div>
 
       <div class="text-center">
-        <p class="text-primary text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 uppercase">
+        <p class="text-primary text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">
           BIT
         </p>
         <p class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl">150€</p>
@@ -99,7 +194,7 @@
 </.landing_section> --%>
 
 <.landing_section :if={@sponsors != []} title="Sponsors">
-  <p class="uppercase text-lg md:text-xl lg:text-2xl leading-relaxed mb-8 sm:mb-12 md:mb-16">
+  <p class="text-lg md:text-xl lg:text-2xl leading-relaxed mb-8 sm:mb-12 md:mb-16">
     Take a look at the <span class="text-primary">sponsors</span> who made this event possible.
   </p>
 
@@ -107,7 +202,7 @@
 </.landing_section>
 
 <.landing_section :if={@partners != []} title="Partners">
-  <p class="uppercase text-lg md:text-xl lg:text-2xl leading-relaxed mb-8 sm:mb-12 md:mb-16">
+  <p class="text-lg md:text-xl lg:text-2xl leading-relaxed mb-8 sm:mb-12 md:mb-16">
     Take a look at the <span class="text-primary">partners</span> who made this event possible.
   </p>
 

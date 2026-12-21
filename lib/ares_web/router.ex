@@ -65,6 +65,9 @@ defmodule AresWeb.Router do
         live "/app", AppLive.Team, :index
         live "/app/equipa", AppLive.Team, :index
         live "/app/ferramentas", AppLive.Tools, :index
+        live "/app/cronograma", AppLive.Schedule, :index
+        live "/app/empresas", AppLive.Companies, :index
+        live "/app/empresas/:id", AppLive.CompanyDetail, :show
 
         live "/app/team-formation", AppLive.TeamFormation, :index
         live "/app/team-formation/join", AppLive.TeamFormation, :join

@@ -34,6 +34,9 @@ defmodule AresWeb.Backoffice.CompaniesFormComponent do
           <div class="grid grid-cols-2 gap-5">
             <.input field={@form[:name]} type="text" label="Name" required />
             <.input field={@form[:url]} type="text" label="URL" />
+            <.input field={@form[:area]} type="text" label="Area (e.g. Software, Energy)" />
+            <.input field={@form[:location]} type="text" label="Location at the Job Fair" />
+            <.input field={@form[:fair_time]} type="text" label="Time at the Job Fair (e.g. 15:00)" />
             <.input
               field={@form[:type]}
               type="select"
@@ -44,6 +47,9 @@ defmodule AresWeb.Backoffice.CompaniesFormComponent do
                 Partner: :partner
               ]}
             />
+          </div>
+          <div class="w-full mt-5 mb-5">
+            <.input field={@form[:description]} type="textarea" label="Description" rows="5" />
           </div>
           <div class="w-full">
             <label>Logo</label>

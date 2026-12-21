@@ -32,6 +32,26 @@ defmodule AresWeb.Components.Navbar do
               <li>
                 <.link
                   class="hover:text-primary transition-colors"
+                  navigate={@user && "/app/cronograma"}
+                  href="/app/cronograma"
+                >
+                  Cronograma
+                </.link>
+              </li>
+
+              <li>
+                <.link
+                  class="hover:text-primary transition-colors"
+                  navigate={@user && "/app/empresas"}
+                  href="/app/empresas"
+                >
+                  Feira de empregos
+                </.link>
+              </li>
+
+              <li>
+                <.link
+                  class="hover:text-primary transition-colors"
                   navigate={@user && "/app/team-formation"}
                   href="/app/team-formation"
                 >
@@ -43,7 +63,7 @@ defmodule AresWeb.Components.Navbar do
                 <%= if @user do %>
                   <button
                     onclick="document.getElementById('profile-menu').classList.toggle('hidden')"
-                    class="w-10 h-10 cursor-pointer rounded-full bg-primary flex items-center justify-center text-foreground font-semibold hover:shadow-lg transition-all"
+                    class="w-10 h-10 cursor-pointer rounded-full bg-primary flex items-center justify-center text-primary-content font-semibold hover:shadow-lg transition-all"
                     title={@user.name}
                   >
                     {String.first(@user.name)}
@@ -157,13 +177,33 @@ defmodule AresWeb.Components.Navbar do
             <img src="/images/brand/ieee-logo.png" alt="IEEE UMinho SB" class="h-10 w-auto object-contain" />
           </.link>
           <div class="flex flex-col leading-none">
-            <span class="uppercase font-jersey10 text-xs text-foreground">IEEE UMinho</span>
-            <span class="uppercase font-resegrg tracking-wide text-lg">Olimpíadas da Engenharia</span>
+            <span class="font-jersey10 text-xs text-foreground">IEEE UMinho</span>
+            <span class="font-resegrg tracking-wide text-lg">Olimpíadas da Engenharia</span>
           </div>
         </header>
 
         <nav class="font-jersey10">
           <ul class="flex flex-col">
+            <li>
+              <.link
+                class="block py-2 text-left text-3xl sm:text-4xl font-semibold hover:text-primary transition-colors"
+                navigate={@user && "/app/cronograma"}
+                href="/app/cronograma"
+              >
+                Cronograma
+              </.link>
+            </li>
+
+            <li>
+              <.link
+                class="block py-2 text-left text-3xl sm:text-4xl font-semibold hover:text-primary transition-colors"
+                navigate={@user && "/app/empresas"}
+                href="/app/empresas"
+              >
+                Feira de empregos
+              </.link>
+            </li>
+
             <li>
               <.link
                 class="block py-2 text-left text-3xl sm:text-4xl font-semibold hover:text-primary transition-colors"
