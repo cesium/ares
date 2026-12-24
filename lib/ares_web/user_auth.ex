@@ -9,7 +9,6 @@ defmodule AresWeb.UserAuth do
 
   alias Ares.Accounts
   alias Ares.Accounts.Scope
-  alias Ares.Teams
 
   # Make the remember me cookie valid for 14 days. This should match
   # the session validity setting in UserToken.
@@ -246,7 +245,7 @@ defmodule AresWeb.UserAuth do
   def on_mount(:require_paid, _params, _session, socket) do
     user = socket.assigns.current_scope.user
 
-    if Teams.paid_attendee?(user) do
+    if Accounts.paid_attendee?(user) do
       {:cont, socket}
     else
       {:halt, Phoenix.LiveView.redirect(socket, to: ~p"/app/no-access")}

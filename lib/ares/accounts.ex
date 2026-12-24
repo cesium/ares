@@ -7,6 +7,7 @@ defmodule Ares.Accounts do
   alias Ares.Repo
 
   alias Ares.Accounts.{User, UserNotifier, UserToken}
+  alias Ares.Teams.Team
 
   ## Database getters
 
@@ -501,4 +502,22 @@ defmodule Ares.Accounts do
       UserNotifier.deliver_team_payment_reminder(team)
     end)
   end
+
+  @doc """
+  Returns true if `user` is an attendee whose team has a confirmed payment.
+
+  ## Examples
+
+      iex> paid_attendee?(%User{type: :attendee, team_id: team_id})
+      true
+
+      iex> paid_attendee?(%User{type: :attendee, team_id: nil})
+      false
+
+  """
+  def paid_attendee?(%{type: :attendee, team_id: team_id}) when not is_nil(team_id) do
+    Repo.exists?(from t in Team, where: t.id == ^team_id and t.payment_status == :paid)
+  end
+
+  def paid_attendee?(_user), do: false
 end
