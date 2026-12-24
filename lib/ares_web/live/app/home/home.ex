@@ -1,14 +1,15 @@
 defmodule AresWeb.AppLive.Home do
   use AresWeb, :app_view
 
-  import AresWeb.Components.{Page, PaymentBadge}
+  on_mount {AresWeb.UserAuth, :require_paid}
 
-  alias Ares.Teams
+  alias Ares.{Event, Schedule}
 
   @impl true
-  def mount(_params, _session, %{assigns: %{current_scope: %{user: user}}} = socket) do
-    team = user.team_id && Teams.get_team!(user.team_id)
-
-    {:ok, assign(socket, user: user, team: team, current_page: :home)}
+  def mount(_params, _session, socket) do
+    {:ok,
+     socket
+     |> assign(:next, Schedule.list_upcoming_activities(3, Event.local_now()))
+     |> assign(:current_page, :home)}
   end
 end

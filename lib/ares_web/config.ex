@@ -7,6 +7,7 @@ defmodule AresWeb.Config do
   def app_pages do
     [
       %{key: :home, title: "Home", icon: "hero-home", url: "/app"},
+      %{key: :schedule, title: "Schedule", icon: "hero-calendar-days", url: "/app/schedule"},
       %{key: :team, title: "Team", icon: "hero-users", url: "/app/team"},
       %{key: :profile, title: "Profile", icon: "hero-user", url: "/app/profile"}
     ]

@@ -59,6 +59,27 @@ defmodule Ares.Schedule do
   end
 
   @doc """
+  Returns up to `count` activities starting at or after `local_now`, a `DateTime`
+  in the event's local timezone, ordered by date and time.
+
+  ## Examples
+
+      iex> list_upcoming_activities(3, Event.local_now())
+      [%Activity{}, ...]
+
+  """
+  def list_upcoming_activities(count, local_now) do
+    date = DateTime.to_date(local_now)
+    time = DateTime.to_time(local_now)
+
+    Activity
+    |> where([a], a.date > ^date or (a.date == ^date and a.time >= ^time))
+    |> order_by([a], asc: a.date, asc: a.time)
+    |> limit(^count)
+    |> Repo.all()
+  end
+
+  @doc """
   Gets a single activity.
 
   Raises `Ecto.NoResultsError` if the Activity does not exist.

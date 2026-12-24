@@ -1,10 +1,38 @@
-<.page title="Waiting for payment" width="narrow">
-  <:subtitle>Order #{@payment.order_id}</:subtitle>
+<.page
+  title={if @payment.status == :completed, do: "Payment confirmed", else: "Waiting for payment"}
+  width="narrow"
+>
+  <:subtitle>Order {@payment.order_id}</:subtitle>
 
-  <div class="font-inter flex items-start gap-4 p-4 pixel-corners bg-surface">
-    <.icon name="hero-clock" class="size-8 shrink-0 text-secondary motion-safe:animate-pulse" />
-    <p class="text-lg text-muted">
-      Accept the request in your MB Way app. You'll be taken to the app once the payment is completed.
+  <div class="font-inter border border-line bg-surface p-6 flex flex-col gap-3.5">
+    <div
+      :if={@payment.status == :completed}
+      class="flex items-center gap-3 min-h-11 border-b border-dashed border-line"
+    >
+      <.icon name="hero-check-circle-solid" class="size-6 shrink-0 text-secondary" />
+      Payment confirmed. See you at the event!
+    </div>
+    <div
+      :if={@payment.status != :completed}
+      class="flex items-center gap-3 min-h-11 border-b border-dashed border-line"
+    >
+      <.icon name="hero-clock" class="size-6 shrink-0 text-secondary motion-safe:animate-pulse" />
+      Accept the request in your MB Way app.
+    </div>
+
+    <p class="text-muted">
+      {if @payment.status == :completed,
+        do: "You're all set. Your team's tickets are confirmed.",
+        else: "This page updates once the payment is completed."}
     </p>
+
+    <.button
+      :if={@payment.status == :completed}
+      navigate={~p"/app"}
+      text="Go to the event app"
+      icon="hero-arrow-right"
+      icon_position="right"
+      class="self-start"
+    />
   </div>
 </.page>
