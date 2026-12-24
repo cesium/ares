@@ -28,7 +28,7 @@ defmodule Ares.Repo.Seeds.Users do
         name: "#{Enum.random(@first_names)} #{Enum.random(@last_names)}",
         email: "attendee#{i}@bugsbyte.org",
         password: "password1234",
-        phone: Faker.Phone.PtPt.cell_number(),
+        phone: "9" <> Enum.random(~w(1 2 3 6)) <> Enum.map_join(1..7, fn _ -> Enum.random(0..9) end),
         age: Enum.random(19..24) |> Integer.to_string(),
         university: "Universidade do Minho",
         course: "Engenharia Informática",
