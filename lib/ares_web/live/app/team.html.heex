@@ -10,7 +10,7 @@
     </div>
   </div>
 
-  <div class="mb-8 rounded-2xl bg-gradient-to-br from-primary to-darkest-pink p-6 shadow-xl text-white">
+  <div class="mb-8 rounded-2xl bg-gradient-to-br from-primary to-secondary p-6 shadow-xl text-white">
     <div class="flex items-center justify-between">
       <div>
         <p class="text-xs uppercase tracking-wider opacity-85 font-semibold">
@@ -26,7 +26,7 @@
       </div>
     </div>
     <p class="text-xs opacity-80 mt-4">
-      Ganha mais Olímpicos ao visitar empresas na Feira de Emprego e usa o saldo na banca de materiais.
+      Ganha mais Olímpicos ao visitar empresas no Dia do Emprego e usa o saldo na banca de materiais.
     </p>
   </div>
 
@@ -47,7 +47,7 @@
           O Meu CV (PDF)
         </h2>
         <p class="text-xs text-muted mt-0.5">
-          Carrega o teu CV uma única vez para partilhar automaticamente com as empresas que visitares na feira.
+          Carrega o teu CV uma única vez para partilhar automaticamente com as empresas que visitares no Dia do Emprego.
         </p>
       </div>
       <%= if Map.get(@user, :cv) do %>
@@ -161,7 +161,7 @@
             class="mt-0.5 size-4 rounded border-line accent-primary shrink-0 cursor-pointer"
           />
           <span class="text-xs text-foreground leading-relaxed">
-            Autorizo, nos termos do RGPD, o armazenamento do meu CV em PDF e a sua partilha global com as empresas presentes na Feira de Emprego que eu visitar.
+            Autorizo, nos termos do RGPD, o armazenamento do meu CV em PDF e a sua partilha com as empresas que eu visitar no Dia do Emprego. A organização guarda o CV até 1 mês depois do evento e apaga-o a seguir.
           </span>
         </label>
 
@@ -210,7 +210,7 @@
             </div>
 
             <div class="min-w-0">
-              <p class="font-semibold text-sm sm:text-base text-foreground truncate">
+              <p class="font-semibold text-sm sm:text-base text-foreground break-words">
                 {mov.descricao}
               </p>
               <p class="text-xs text-muted">{mov.data}</p>
@@ -219,7 +219,7 @@
 
           <span class={[
             "font-jersey10 text-xl sm:text-2xl shrink-0",
-            if(mov.tipo == :entrada, do: "text-green-400", else: "text-red-400")
+            if(mov.tipo == :entrada, do: "text-green-700", else: "text-red-700")
           ]}>
             {if mov.tipo == :entrada, do: "+#{mov.valor}", else: "-#{mov.valor}"}
           </span>

@@ -161,7 +161,7 @@ defmodule AresWeb.CompanyQuizComponent do
       
       <div
         :if={missing_cv?(@current_user)}
-        class="rounded-lg border border-amber-700 bg-amber-950/50 p-3.5 text-sm text-amber-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+        class="rounded-lg border border-amber-300 bg-amber-50 p-3.5 text-sm text-amber-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
       >
         <span>
           {gettext(
@@ -170,7 +170,7 @@ defmodule AresWeb.CompanyQuizComponent do
         </span>
         <.link
           navigate={~p"/app/profile"}
-          class="font-semibold underline text-amber-100 hover:text-white shrink-0"
+          class="font-semibold underline text-amber-900 hover:text-amber-700 shrink-0"
         >
           {gettext("Carregar CV no perfil")}
         </.link>
@@ -179,7 +179,7 @@ defmodule AresWeb.CompanyQuizComponent do
       <%= if @step == :scan do %>
         <div
           :if={@error_message}
-          class="rounded-lg border border-red-700 bg-red-950/50 p-3 text-sm text-red-300"
+          class="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800"
         >
           {@error_message}
         </div>
@@ -227,7 +227,7 @@ defmodule AresWeb.CompanyQuizComponent do
             
             <div
               :if={@error_message}
-              class="rounded-lg border border-red-700 bg-red-950/50 p-3 text-sm text-red-300"
+              class="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800"
             >
               {@error_message}
             </div>
@@ -278,14 +278,14 @@ defmodule AresWeb.CompanyQuizComponent do
       <% end %>
       
       <%= if @step == :confirmed do %>
-        <div class="rounded-xl border border-green-700 bg-green-950/50 p-5 space-y-2">
-          <div class="flex items-center gap-2 text-green-300 font-bold text-lg">
+        <div class="rounded-xl border border-green-300 bg-green-50 p-5 space-y-2">
+          <div class="flex items-center gap-2 text-green-800 font-bold text-lg">
             <.icon name="hero-check-circle" class="w-6 h-6 shrink-0" />
             <span>{gettext("Visita confirmada")}</span>
           </div>
           
           <%= if @confirmation_result.has_team do %>
-            <p class="text-sm text-green-100">
+            <p class="text-sm text-green-900">
               {gettext(
                 "O teu CV foi desbloqueado para %{company} e a tua equipa ganhou +%{amount} Olímpicos!",
                 company: @company.name,
@@ -293,7 +293,7 @@ defmodule AresWeb.CompanyQuizComponent do
               )}
             </p>
           <% else %>
-            <p class="text-sm text-green-100">
+            <p class="text-sm text-green-900">
               {gettext(
                 "O teu CV foi desbloqueado para %{company}. Como não pertences a nenhuma equipa, não foram creditados Olímpicos.",
                 company: @company.name

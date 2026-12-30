@@ -27,11 +27,11 @@
         <%= for loan <- @emprestimos_ativos do %>
           <div class="rounded-xl bg-background border border-line p-4 flex items-center justify-between gap-4">
             <div class="min-w-0">
-              <p class="font-semibold text-base text-foreground truncate">
+              <p class="font-semibold text-base text-foreground break-words">
                 {loan.nome}
               </p>
               <p class="text-xs text-muted mt-0.5">
-                Limite de utilização: 10 minutos
+                Limite: 10 minutos. Atrasos repetidos na devolução podem ser penalizados.
               </p>
             </div>
 

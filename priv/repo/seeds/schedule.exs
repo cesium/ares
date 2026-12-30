@@ -32,7 +32,7 @@ defmodule Ares.Repo.Seeds.Schedule do
        "Escolha dos desafios", "Auditório A", "Organização"},
       {:challenge, ~U[2027-02-02 14:00:00Z], nil, "Arranque das 24 horas de competição",
        "Laboratórios", "Equipa técnica"},
-      {:fair, ~U[2027-02-02 15:00:00Z], ~U[2027-02-02 18:00:00Z], "Feira de empregos",
+      {:fair, ~U[2027-02-02 15:00:00Z], ~U[2027-02-02 18:00:00Z], "Dia do Emprego",
        "Átrio principal", "IEEE UMinho SB"},
       {:challenge, ~U[2027-02-03 13:30:00Z], nil, "Fim da competição e entrega das soluções",
        "Laboratórios", "Organização"},

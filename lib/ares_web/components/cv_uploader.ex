@@ -34,7 +34,7 @@ defmodule AresWeb.Components.CVUploader do
           </div>
           
           <p class="mt-1 text-xs text-subtle">
-            {gettext("PDF, DOC, DOCX, TXT, MD, RTF (máx. 10MB)")}
+            {gettext("PDF, DOC, DOCX, TXT, MD, RTF (máx. 5MB)")}
           </p>
           
           <%= if @is_optional do %>

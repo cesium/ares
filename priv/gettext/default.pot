@@ -272,7 +272,7 @@ msgstr ""
 
 #: lib/ares_web/components/cv_uploader.ex:37
 #, elixir-autogen, elixir-format
-msgid "PDF, DOC, DOCX, TXT, MD, RTF (máx. 10MB)"
+msgid "PDF, DOC, DOCX, TXT, MD, RTF (máx. 5MB)"
 msgstr ""
 
 #: lib/ares_web/live/app/profile.html.heex:49

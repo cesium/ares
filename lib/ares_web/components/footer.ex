@@ -23,7 +23,7 @@ defmodule AresWeb.Components.Footer do
             class="hover:opacity-80 transition-opacity"
             aria-label="Instagram"
           >
-            <img src="/images/brand/instagram.svg" alt="Instagram" class="w-6 h-6" />
+            <img src="/images/brand/instagram.svg" alt="Instagram" class="w-6 h-6 brightness-0" />
           </a>
           <a
             href="https://cesium.di.uminho.pt"
@@ -32,7 +32,7 @@ defmodule AresWeb.Components.Footer do
             class="hover:opacity-80 transition-opacity"
             aria-label="CeSIUM"
           >
-            <img src="/images/brand/cesium.svg" alt="CeSIUM" class="w-6 h-6" />
+            <img src="/images/brand/cesium.svg" alt="CeSIUM" class="w-6 h-6 brightness-0" />
           </a>
         </div>
       </div>

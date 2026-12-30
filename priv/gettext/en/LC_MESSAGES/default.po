@@ -272,8 +272,8 @@ msgstr "Engineering Olympics"
 
 #: lib/ares_web/components/cv_uploader.ex:37
 #, elixir-autogen, elixir-format
-msgid "PDF, DOC, DOCX, TXT, MD, RTF (máx. 10MB)"
-msgstr "PDF, DOC, DOCX, TXT, MD, RTF (max 10MB)"
+msgid "PDF, DOC, DOCX, TXT, MD, RTF (máx. 5MB)"
+msgstr "PDF, DOC, DOCX, TXT, MD, RTF (max 5MB)"
 
 #: lib/ares_web/live/app/profile.html.heex:49
 #, elixir-autogen, elixir-format

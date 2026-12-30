@@ -65,14 +65,14 @@ defmodule AresWeb.Components.QrCode do
         
         <div
           data-qr-reader
-          class="w-full max-w-sm mx-auto overflow-hidden rounded-lg bg-black/80 min-h-[260px] flex items-center justify-center text-sm text-muted"
+          class="w-full max-w-sm mx-auto overflow-hidden rounded-lg bg-black/80 min-h-[260px] flex items-center justify-center text-center px-4 text-sm text-white"
         >
           {gettext("Prima \"Abrir Câmara\" para iniciar a leitura.")}
         </div>
         
         <p
           data-qr-error
-          class="hidden text-sm text-red-400 bg-red-950/50 border border-red-700 rounded-lg p-3"
+          class="hidden text-sm text-red-800 bg-red-50 border border-red-300 rounded-lg p-3"
         >
         </p>
         
